@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Time Management — Executive Manual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0E1420;--ink-soft:#2C3548;--ink-muted:#5A6478;--ink-sub:#8E9AB0;
+  --bg:#fff;--bg-warm:#F8F7F4;--bg-cool:#F1F4F9;--bg-dark:#0E1420;
+  --coral:#C0392B;--coral-d:#992D21;--coral-lt:#FEF0EE;--coral-bd:#F5C3BC;
+  --teal:#0D6B5E;--teal-d:#0A5248;--teal-lt:#E3F4F1;
+  --amber:#A85C00;--amber-lt:#FEF7EC;
+  --indigo:#2D3FAA;--indigo-lt:#EDF0FC;
+  --sage:#3D6642;--sage-lt:#EDF4EE;
+  --violet:#7C3AED;--violet-lt:#F5F0FF;
+  --sand:#B8935A;--line:#E2DDD5;
+  --r:4px;--rm:8px;--rl:14px;
+  --sh:0 2px 20px rgba(14,20,32,.08);
+  --nav-w:230px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Montserrat',sans-serif;background:var(--bg);color:var(--ink);line-height:1.72;font-size:15px;-webkit-font-smoothing:antialiased}
+
+/* SIDEBAR */
+.sidebar{position:fixed;left:0;top:0;width:var(--nav-w);height:100vh;background:var(--bg-dark);overflow-y:auto;z-index:100;display:flex;flex-direction:column}
+.sb-logo{padding:22px 20px 16px;border-bottom:1px solid rgba(255,255,255,.07)}
+.sb-mark{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.sb-mark-block{width:20px;height:20px;background:var(--coral);border-radius:4px;position:relative;flex-shrink:0}
+.sb-mark-block::after{content:'';position:absolute;bottom:-3px;right:-3px;width:8px;height:8px;background:var(--sand);border-radius:2px}
+.sb-mark-text{font-size:8.5px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:rgba(255,255,255,.38)}
+.sb-title{font-size:10.5px;font-weight:600;color:rgba(255,255,255,.60);line-height:1.5;display:block}
+.sb-sub{font-family:'JetBrains Mono',monospace;font-size:8px;color:rgba(255,255,255,.20);margin-top:3px;display:block}
+.sb-nav{padding:10px 0;flex:1}
+.sb-lbl{font-family:'JetBrains Mono',monospace;font-size:7px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.18);padding:8px 20px 3px}
+.nav-link{display:flex;align-items:center;gap:9px;padding:7px 20px;text-decoration:none;color:rgba(255,255,255,.36);font-size:11px;font-weight:500;transition:all .18s;border-left:2px solid transparent}
+.nav-link:hover{color:rgba(255,255,255,.75);background:rgba(255,255,255,.04)}
+.nav-link.active{color:rgba(255,255,255,.92);background:rgba(255,255,255,.06);border-left-color:var(--coral)}
+.nav-num{font-family:'JetBrains Mono',monospace;font-size:8px;color:rgba(184,147,90,.50);min-width:14px}
+.sb-foot{padding:12px 20px 18px;border-top:1px solid rgba(255,255,255,.06)}
+.sb-foot p{font-family:'JetBrains Mono',monospace;font-size:7.5px;color:rgba(255,255,255,.16);line-height:1.85}
+
+/* CHROME */
+.pbar{position:fixed;top:0;left:var(--nav-w);right:0;height:2px;z-index:200;pointer-events:none}
+.pfill{height:100%;background:var(--coral);width:0%;transition:width .1s}
+.btt{position:fixed;bottom:18px;right:18px;width:34px;height:34px;background:var(--bg-dark);color:#fff;border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(8px);transition:all .22s;z-index:300;box-shadow:0 2px 10px rgba(14,20,32,.28);font-size:14px}
+.btt.show{opacity:1;transform:translateY(0)}
+.btt:hover{background:var(--coral)}
+.main{margin-left:var(--nav-w)}
+
+/* COVER */
+.cover{min-height:100vh;background:var(--bg-dark);position:relative;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto}
+.cover::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.018) 1px,transparent 0);background-size:30px 30px;pointer-events:none;z-index:0}
+.cv-accent{position:absolute;top:0;right:0;width:45%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+.cv-bar{padding:16px 48px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.06);position:relative;z-index:2}
+.cv-bar-lbl{font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:600;letter-spacing:.16em;color:rgba(184,147,90,.60);text-transform:uppercase}
+.cv-bar-badge{font-family:'JetBrains Mono',monospace;font-size:8.5px;color:rgba(255,255,255,.28);letter-spacing:.06em}
+.cv-body{display:grid;grid-template-columns:1fr 1fr;position:relative;z-index:2;align-items:center}
+.cv-left{padding:56px 48px;border-right:1px solid rgba(255,255,255,.06)}
+.cv-eyebrow{font-family:'JetBrains Mono',monospace;font-size:8.5px;color:var(--coral);letter-spacing:.16em;text-transform:uppercase;margin-bottom:22px;display:flex;align-items:center;gap:12px}
+.cv-eyebrow::before{content:'';display:block;width:32px;height:1px;background:var(--coral)}
+.cv-title{font-size:clamp(48px,6.5vw,88px);font-weight:900;color:#fff;line-height:.90;letter-spacing:-.03em;text-transform:uppercase;display:block}
+.cv-sub{font-size:clamp(10px,1.3vw,14px);font-weight:300;color:rgba(255,255,255,.32);letter-spacing:.12em;margin:12px 0 28px;text-transform:uppercase}
+.cv-div{width:36px;height:2px;background:var(--coral);margin-bottom:18px}
+.cv-author{font-size:12px;font-weight:500;color:rgba(255,255,255,.55);margin-bottom:6px}
+.cv-author strong{color:rgba(255,255,255,.88);font-weight:700}
+.cv-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(184,147,90,.10);border:1px solid rgba(184,147,90,.22);border-radius:20px;padding:4px 12px;margin-top:5px}
+.cv-badge-dot{width:5px;height:5px;border-radius:50%;background:var(--sand);animation:pd 2s ease-in-out infinite}
+@keyframes pd{0%,100%{opacity:1}50%{opacity:.3}}
+.cv-badge-txt{font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:500;letter-spacing:.10em;color:rgba(184,147,90,.80);text-transform:uppercase}
+.cv-right{padding:56px 48px;display:flex;flex-direction:column;justify-content:center}
+.cv-pillars{display:flex;flex-direction:column;margin-top:32px}
+.cv-pillar{display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.cv-pillar:first-child{border-top:1px solid rgba(255,255,255,.06)}
+.cp-num{font-family:'JetBrains Mono',monospace;font-size:8.5px;color:rgba(184,147,90,.42);min-width:18px}
+.cp-line{width:20px;height:1px;background:rgba(255,255,255,.12);flex-shrink:0}
+.cp-title{font-size:10.5px;font-weight:700;color:rgba(255,255,255,.58);letter-spacing:.06em;text-transform:uppercase}
+.cp-sub{font-size:10.5px;color:rgba(255,255,255,.26);font-weight:300;font-style:italic}
+.cv-foot{padding:16px 48px;border-top:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2}
+.cv-foot-meta{font-family:'JetBrains Mono',monospace;font-size:8.5px;color:rgba(255,255,255,.20)}
+.cv-foot-meta strong{color:rgba(255,255,255,.40)}
+
+/* SECTIONS */
+section{padding:72px 56px;border-bottom:1px solid var(--line);background:var(--bg)}
+section.bg-warm{background:var(--bg-warm)}
+section.bg-cool{background:var(--bg-cool)}
+.sec-hd{margin-bottom:44px}
+.sec-kicker{font-family:'JetBrains Mono',monospace;font-size:8.5px;color:var(--coral);letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.sec-kicker::before{content:'';display:block;width:18px;height:1px;background:var(--coral)}
+.sec-title{font-size:clamp(26px,3.8vw,46px);font-weight:800;color:var(--ink);line-height:1.05;margin-bottom:14px;letter-spacing:-.02em;text-transform:uppercase}
+.sec-title em{color:var(--coral);font-style:italic;font-weight:400;text-transform:none}
+.sec-intro{font-size:15.5px;color:var(--ink-muted);max-width:620px;line-height:1.75}
+.light-title{color:rgba(255,255,255,.90)!important}
+.light-intro{color:rgba(255,255,255,.50)!important}
+.light-kicker{color:rgba(184,147,90,.70)!important}
+.light-kicker::before{background:rgba(184,147,90,.50)!important}
+
+/* TYPOGRAPHY */
+h2{font-size:20px;font-weight:700;color:var(--ink);margin:44px 0 10px;line-height:1.2;letter-spacing:-.01em}
+h3{font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-sub);margin:28px 0 9px}
+p{font-size:15px;line-height:1.80;color:var(--ink-soft);margin-bottom:13px;max-width:720px}
+p.wide{max-width:none}
+strong{font-weight:700;color:var(--ink)}
+
+/* GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+
+/* CALLOUTS */
+.callout{border-radius:var(--rm);padding:20px 24px;margin:20px 0}
+.c-coral{background:var(--coral-lt);border-left:3px solid var(--coral)}
+.c-teal{background:var(--teal-lt);border-left:3px solid var(--teal)}
+.c-amber{background:var(--amber-lt);border-left:3px solid var(--amber)}
+.c-indigo{background:var(--indigo-lt);border-left:3px solid var(--indigo)}
+.c-sage{background:var(--sage-lt);border-left:3px solid var(--sage)}
+.c-violet{background:var(--violet-lt);border-left:3px solid var(--violet)}
+.cl-lbl{font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:7px}
+.c-coral .cl-lbl{color:var(--coral)}.c-teal .cl-lbl{color:var(--teal)}.c-amber .cl-lbl{color:var(--amber)}.c-indigo .cl-lbl{color:var(--indigo)}.c-sage .cl-lbl{color:var(--sage)}.c-violet .cl-lbl{color:var(--violet)}
+.cl-txt{font-size:16px;font-weight:500;color:var(--ink);line-height:1.45;max-width:none;margin:0}
+.cl-sub{font-size:12.5px;color:var(--ink-muted);margin-top:7px;font-style:italic;max-width:none;margin-bottom:0}
+
+/* STAT BLOCKS */
+.stat-block{text-align:center;padding:24px 16px;background:var(--bg);border:1px solid var(--line);border-radius:var(--rl)}
+.stat-val{font-size:42px;font-weight:800;color:var(--coral);line-height:1;margin-bottom:6px;letter-spacing:-.02em}
+.stat-lbl{font-size:12px;color:var(--ink-muted);line-height:1.55;font-weight:500}
+
+/* FRAMEWORK MODULES */
+.fw-mods{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;border-radius:var(--rl);overflow:hidden;border:1px solid var(--line);margin:28px 0}
+.fw-mod{padding:28px 22px;position:relative;overflow:hidden;cursor:default;transition:all .22s}
+.fw-mod:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+.fw-1{background:#F8F7F4}.fw-2{background:var(--teal-lt)}.fw-3{background:var(--indigo-lt)}
+.fw-ghost{position:absolute;bottom:-18px;right:-8px;font-size:84px;font-weight:900;line-height:1;opacity:.05;pointer-events:none}
+.fw-1 .fw-ghost{color:var(--coral)}.fw-2 .fw-ghost{color:var(--teal)}.fw-3 .fw-ghost{color:var(--indigo)}
+.fw-num{font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:9px}
+.fw-num::before{content:'';display:block;width:14px;height:1px}
+.fw-1 .fw-num{color:var(--coral)}.fw-1 .fw-num::before{background:var(--coral)}
+.fw-2 .fw-num{color:var(--teal)}.fw-2 .fw-num::before{background:var(--teal)}
+.fw-3 .fw-num{color:var(--indigo)}.fw-3 .fw-num::before{background:var(--indigo)}
+.fw-ttl{font-size:17px;font-weight:800;color:var(--ink);margin-bottom:6px;line-height:1.1}
+.fw-sub{font-size:12px;color:var(--ink-muted);line-height:1.6;margin-bottom:14px}
+.fw-list{list-style:none;border-top:1px solid rgba(0,0,0,.07);padding-top:12px}
+.fw-list li{font-size:12px;color:var(--ink-soft);padding:3px 0;display:flex;gap:9px;align-items:flex-start}
+.fw-list li::before{content:'';display:block;width:5px;height:5px;min-width:5px;border-radius:50%;margin-top:6px;flex-shrink:0}
+.fw-1 .fw-list li::before{background:var(--coral)}.fw-2 .fw-list li::before{background:var(--teal)}.fw-3 .fw-list li::before{background:var(--indigo)}
+
+/* BES MODEL */
+.bes{display:grid;grid-template-columns:1fr 1fr 1fr;margin:36px 0;border:1px solid var(--line);border-radius:var(--rl);overflow:hidden}
+.bes-col{padding:26px 22px;border-right:1px solid var(--line);position:relative;overflow:hidden}
+.bes-col:last-child{border-right:none}
+.bes-busy{background:#FEF9F8}.bes-eff{background:var(--amber-lt)}.bes-strat{background:var(--teal-lt)}
+.bes-ghost{position:absolute;bottom:-10px;right:6px;font-size:84px;font-weight:900;line-height:1;opacity:.06;pointer-events:none}
+.bes-busy .bes-ghost{color:var(--coral)}.bes-eff .bes-ghost{color:var(--amber)}.bes-strat .bes-ghost{color:var(--teal)}
+.bes-lv{font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+.bes-busy .bes-lv{color:var(--coral)}.bes-eff .bes-lv{color:var(--amber)}.bes-strat .bes-lv{color:var(--teal)}
+.bes-ttl{font-size:24px;font-weight:800;color:var(--ink);margin-bottom:9px;line-height:1}
+.bes-body{font-size:12.5px;color:var(--ink-soft);line-height:1.72;max-width:none;margin:0 0 14px}
+.bes-items{list-style:none;border-top:1px solid rgba(0,0,0,.07);padding-top:11px}
+.bes-items li{font-size:12px;color:var(--ink-soft);padding:3px 0;display:flex;gap:9px;align-items:flex-start}
+.bes-items li::before{content:'';display:block;width:5px;height:5px;min-width:5px;border-radius:50%;margin-top:6px;flex-shrink:0}
+.bes-busy .bes-items li::before{background:var(--coral)}.bes-eff .bes-items li::before{background:var(--amber)}.bes-strat .bes-items li::before{background:var(--teal)}
+.bes-badge{position:absolute;top:10px;right:10px;font-family:'JetBrains Mono',monospace;font-size:7.5px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:var(--teal);background:rgba(13,107,94,.10);padding:3px 8px;border-radius:20px}
+
+/* ERA DASHBOARD */
+.era-dash{background:#0C1220;border-radius:var(--rl);padding:32px;margin:32px 0;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.06)}
+.era-dash::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.015) 1px,transparent 0);background-size:22px 22px;pointer-events:none}
+.era-dash-ttl{font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(184,147,90,.78);margin-bottom:20px;position:relative;z-index:1}
+.era-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;border-radius:var(--rm);overflow:hidden;position:relative;z-index:1}
+.era-m{background:rgba(255,255,255,.06);padding:24px 18px;position:relative;overflow:hidden;transition:background .2s}
+.era-m:hover{background:rgba(255,255,255,.10)}
+.era-m-bar{position:absolute;top:0;left:0;right:0;height:3px}
+.em-coral .era-m-bar{background:var(--coral)}.em-amber .era-m-bar{background:#D4830A}.em-indigo .era-m-bar{background:#8299E8}.em-teal .era-m-bar{background:#3DADA0}
+.era-m-val{font-size:38px;font-weight:800;line-height:1;margin-bottom:7px;letter-spacing:-.02em}
+.em-coral .era-m-val{color:#FF8070}.em-amber .era-m-val{color:#FFAA44}.em-indigo .era-m-val{color:#AAB8FF}.em-teal .era-m-val{color:#66D9CC}
+.era-m-lbl{font-size:11.5px;font-weight:600;color:rgba(255,255,255,.86);line-height:1.5;margin-bottom:4px}
+.era-m-src{font-family:'JetBrains Mono',monospace;font-size:7.5px;color:rgba(255,255,255,.40)}
+.era-m-track{margin-top:14px;height:4px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}
+.era-m-fill{height:100%;border-radius:2px;animation:fb 1.4s ease .3s both}
+@keyframes fb{from{width:0}}
+.em-coral .era-m-fill{background:#FF8070;width:86%}.em-amber .era-m-fill{background:#FFAA44;width:70%}.em-indigo .era-m-fill{background:#AAB8FF;width:47%}.em-teal .era-m-fill{background:#66D9CC;width:67%}
+
+/* PARADIGM */
+.paradigm{display:grid;grid-template-columns:1fr auto 1fr;margin:28px 0;border:1px solid var(--line);border-radius:var(--rl);overflow:hidden}
+.par-panel{padding:28px 24px}
+.par-old{background:#FDFAFA}.par-new{background:var(--teal-lt)}
+.par-div{background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 16px;width:60px}
+.pd-arr{font-size:16px;color:rgba(255,255,255,.40)}
+.pd-lbl{font-family:'JetBrains Mono',monospace;font-size:7.5px;font-weight:600;letter-spacing:.12em;color:rgba(255,255,255,.28);text-transform:uppercase;writing-mode:vertical-rl;transform:rotate(180deg);margin-top:7px}
+.par-kicker{font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+.par-old .par-kicker{color:var(--coral)}.par-new .par-kicker{color:var(--teal)}
+.par-head{font-size:17px;font-weight:800;color:var(--ink);margin-bottom:16px;line-height:1.2}
+.par-list{list-style:none}
+.par-list li{font-size:13px;color:var(--ink-soft);padding:7px 0;border-bottom:1px solid rgba(0,0,0,.06);display:flex;align-items:flex-start;gap:10px;line-height:1.5}
+.par-list li:last-child{border-bottom:none}
+.par-list li span{width:5px;height:5px;min-width:5px;border-radius:50%;margin-top:7px;flex-shrink:0;display:block}
+.par-old .par-list li span{background:var(--coral)}.par-new .par-list li span{background:var(--teal)}
+
+/* PILLARS */
+.pillars{display:flex;border-radius:var(--rl);overflow:hidden;margin:28px 0;border:1px solid var(--line)}
+.pil{flex:1;padding:34px 18px;display:flex;flex-direction:column;align-items:flex-start;transition:flex .28s ease;position:relative;overflow:hidden}
+.pil:hover{flex:1.2}
+.p1{background:#1A2B3C;border-right:1px solid rgba(255,255,255,.05)}
+.p2{background:var(--teal);border-right:1px solid rgba(255,255,255,.08)}
+.p3{background:var(--coral)}
+.pil-bg{position:absolute;bottom:-18px;right:-8px;font-size:90px;font-weight:900;color:rgba(255,255,255,.04);pointer-events:none;line-height:1}
+.pil-num{font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.14em;color:rgba(255,255,255,.30);margin-bottom:16px;text-transform:uppercase}
+.pil-tag{font-size:8.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.40);margin-bottom:8px}
+.pil-ttl{font-size:17px;font-weight:800;color:#fff;margin-bottom:6px;line-height:1.15}
+.pil-sub{font-size:11.5px;color:rgba(255,255,255,.52);line-height:1.6;margin-bottom:16px}
+.pil-items{list-style:none;margin-top:auto;width:100%;border-top:1px solid rgba(255,255,255,.12);padding-top:12px}
+.pil-items li{font-size:11px;color:rgba(255,255,255,.70);padding:4px 0;display:flex;align-items:center;gap:7px}
+.pil-items li::before{content:'';display:block;width:10px;height:1px;background:rgba(255,255,255,.28);flex-shrink:0}
+
+/* MATRIX */
+.matrix-c{margin:28px 0}
+.mx-hrow{display:grid;grid-template-columns:52px 1fr 1fr;gap:3px;margin-bottom:3px}
+.mx-albl{font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted);text-align:center;padding-bottom:7px}
+.mx-body{display:grid;grid-template-columns:52px 1fr 1fr;gap:3px}
+.mx-yax{display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:18px 0}
+.mx-ylbl{font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:var(--ink-muted);writing-mode:vertical-rl;transform:rotate(180deg)}
+.mx-quads{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;grid-column:2/span 2;border-radius:var(--rm);overflow:hidden}
+.mq{padding:22px 20px;min-height:155px;position:relative;cursor:default;transition:filter .2s}
+.mq:hover{filter:brightness(1.09)}
+.mq-tbar{position:absolute;top:0;left:0;right:0;height:3px}
+.mq-qlbl{font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:7px;color:rgba(255,255,255,.72)}
+.mq-act{font-size:20px;font-weight:800;margin-bottom:6px;line-height:1;color:#fff}
+.mq-desc{font-size:12.5px;line-height:1.58;max-width:none;margin:0;font-weight:500;color:rgba(255,255,255,.86)}
+.mq1{background:#8B1A1A}.mq2{background:#0A4F43}.mq3{background:#2E3D4C}.mq4{background:#4A5E6E}
+.mq1 .mq-tbar{background:#E85050}.mq2 .mq-tbar{background:#3DADA0}.mq3 .mq-tbar{background:#7B99BB}.mq4 .mq-tbar{background:#9AAABB}
+.mq-hint{position:absolute;bottom:10px;right:10px;font-family:'JetBrains Mono',monospace;font-size:7.5px;font-weight:700;background:rgba(255,255,255,.18);color:#fff;padding:2px 7px;border-radius:3px;text-transform:uppercase}
+
+/* AI LEVERAGE */
+.ai-lev{display:grid;grid-template-columns:1fr 1fr 1fr;margin:32px 0;border-radius:var(--rl);overflow:hidden;border:1px solid var(--line)}
+.al-col{padding:28px 22px;border-right:1px solid var(--line);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.al-col:last-child{border-right:none}
+.al-col::before{font-size:90px;font-weight:900;line-height:1;position:absolute;bottom:-14px;right:-4px;opacity:.05;color:var(--ink);pointer-events:none}
+.al-1::before{content:'1'}.al-2::before{content:'2'}.al-3::before{content:'3'}
+.al-1{background:var(--indigo-lt)}.al-2{background:var(--teal-lt)}.al-3{background:var(--amber-lt)}
+.al-kicker{font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+.al-1 .al-kicker{color:var(--indigo)}.al-2 .al-kicker{color:var(--teal)}.al-3 .al-kicker{color:var(--amber)}
+.al-ttl{font-size:24px;font-weight:800;color:var(--ink);margin-bottom:9px;line-height:1}
+.al-body{font-size:12.5px;color:var(--ink-soft);line-height:1.72;margin:0 0 14px;max-width:none;flex:1}
+.al-list{list-style:none;border-top:1px solid rgba(0,0,0,.08);padding-top:11px}
+.al-list li{font-size:12px;color:var(--ink-muted);padding:3px 0;display:flex;gap:7px;align-items:flex-start}
+.al-list li::before{content:'';display:block;width:12px;height:1px;margin-top:8px;flex-shrink:0}
+.al-1 .al-list li::before{background:var(--indigo)}.al-2 .al-list li::before{background:var(--teal)}.al-3 .al-list li::before{background:var(--amber)}
+
+/* COMPARE TABLE */
+.tbl-wrap{overflow-x:auto;margin:20px 0}
+.ai-tbl{width:100%;border-collapse:separate;border-spacing:0;border-radius:var(--rl);overflow:hidden;min-width:600px;border:1px solid var(--line)}
+.ai-tbl th{background:var(--bg-dark);color:rgba(255,255,255,.86);padding:11px 13px;font-size:8px;font-weight:700;font-family:'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;text-align:left}
+.ai-tbl td{padding:10px 13px;font-size:12.5px;color:var(--ink-soft);border-bottom:1px solid var(--line);vertical-align:middle}
+.ai-tbl tr:last-child td{border-bottom:none}
+.ai-tbl tr:nth-child(even) td{background:var(--bg-warm)}
+.ai-tbl td:first-child{font-weight:700;color:var(--ink)}
+.sc-cell{min-width:70px}
+.sc-bar{height:5px;border-radius:3px;margin-top:3px}
+.sc-num{font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:600}
+.s5{color:#0D6B5E}.s4{color:#2D3FAA}.s3{color:#A85C00}.s2{color:#C0392B}
+.tbadge{display:inline-flex;align-items:center;font-family:'JetBrains Mono',monospace;font-size:7.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:12px;margin-top:4px}
+.b-top{background:rgba(13,107,94,.12);color:var(--teal)}
+.b-res{background:rgba(45,63,170,.12);color:var(--indigo)}
+.b-lng{background:rgba(192,57,43,.12);color:var(--coral)}
+.b-agt{background:rgba(124,58,237,.12);color:var(--violet)}
+.b-doc{background:rgba(168,92,0,.12);color:var(--amber)}
+.b-ggl{background:rgba(14,107,94,.12);color:var(--teal)}
+
+/* DECISION MATRIX */
+.dm{margin:24px 0;overflow:hidden;border-radius:var(--rl);border:1px solid var(--line)}
+.dm-row{display:grid;grid-template-columns:1.4fr 1fr 1fr 2.4fr;border-bottom:1px solid var(--line)}
+.dm-row:last-child{border-bottom:none}
+.dm-hdr{background:var(--bg-dark)}
+.dm-cell{padding:10px 14px;font-size:12.5px;color:var(--ink-soft)}
+.dm-hdr .dm-cell{font-family:'JetBrains Mono',monospace;font-size:8px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.60)}
+.dm-row:not(.dm-hdr):nth-child(even){background:var(--bg-warm)}
+.dm-cell:first-child{font-weight:600;color:var(--ink)}
+.dm-best{font-weight:700;color:var(--teal)}.dm-sec{color:var(--indigo)}.dm-why{font-size:11.5px;color:var(--ink-muted)}
+
+/* TOOL CARDS */
+.tools-cat-hd{display:flex;align-items:baseline;gap:14px;padding-bottom:10px;border-bottom:2px solid var(--ink);margin-bottom:14px}
+.tc-num{font-family:'JetBrains Mono',monospace;font-size:8.5px;color:var(--ink-sub);letter-spacing:.10em}
+.tc-name{font-size:18px;font-weight:800;color:var(--ink);line-height:1}
+.tool-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:11px;margin-bottom:32px}
+.tc{background:var(--bg);border:1px solid var(--line);border-radius:var(--rl);overflow:hidden;display:flex;flex-direction:column;transition:all .20s}
+.tc:hover{box-shadow:var(--sh);border-color:transparent;transform:translateY(-2px)}
+.tc-top{padding:14px 14px 0;display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.tc-logo{width:30px;height:30px;border-radius:6px;background:var(--bg-warm);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:700;color:var(--ink-muted);flex-shrink:0}
+.tc-name2{font-size:13.5px;font-weight:700;color:var(--ink)}
+.tc-tag{font-size:12px;color:var(--ink-muted);line-height:1.55;padding:0 14px 10px;flex:1}
+.tc-toggle{width:100%;padding:7px 14px;background:var(--bg-warm);border:none;border-top:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:600;letter-spacing:.10em;text-transform:uppercase;color:var(--ink-muted);cursor:pointer;display:flex;align-items:center;justify-content:space-between;transition:all .18s}
+.tc-toggle:hover{background:var(--bg-cool);color:var(--ink)}
+.tc-arrow{transition:transform .2s}
+.tc-toggle.open .tc-arrow{transform:rotate(180deg)}
+.tc-detail{display:none;padding:11px 14px;border-top:1px solid var(--line);animation:fs .2s ease}
+.tc-detail.open{display:block}
+.tc-mr{display:flex;gap:7px;align-items:flex-start;padding:5px 0;border-bottom:1px solid var(--line)}
+.tc-mr:last-child{border-bottom:none}
+.tc-ml{font-family:'JetBrains Mono',monospace;font-size:7.5px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;white-space:nowrap;margin-top:2px;flex-shrink:0}
+.tcm-b .tc-ml{color:var(--teal)}.tcm-u .tc-ml{color:var(--amber)}
+.tc-mt{font-size:11.5px;color:var(--ink-muted);line-height:1.55;max-width:none;margin:0}
+
+/* ACCORDION */
+.acc-item{border:1px solid var(--line);border-radius:var(--rm);margin-bottom:6px;overflow:hidden}
+.acc-trig{width:100%;padding:13px 17px;display:flex;align-items:center;justify-content:space-between;background:var(--bg-warm);border:none;cursor:pointer;font-size:13.5px;font-weight:600;color:var(--ink);text-align:left;transition:background .18s;gap:10px}
+.acc-trig:hover{background:var(--bg-cool)}
+.acc-trig.open{background:var(--bg-cool)}
+.acc-arr{font-size:11px;color:var(--ink-muted);transition:transform .2s;flex-shrink:0}
+.acc-trig.open .acc-arr{transform:rotate(180deg)}
+.acc-body{display:none;padding:16px;background:var(--bg)}
+.acc-body.open{display:block;animation:fs .2s ease}
+@keyframes fs{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+
+/* EXERCISE */
+.ex-box{border:1px solid var(--line);border-radius:var(--rl);overflow:hidden;margin:22px 0}
+.ex-head{padding:12px 20px;display:flex;align-items:center;gap:10px}
+.ex-head-lbl{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff}
+.ex-body{padding:22px;background:var(--bg)}
+.ex-steps{list-style:none;margin-bottom:16px}
+.ex-step{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
+.ex-step:last-child{border-bottom:none}
+.step-n{min-width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:var(--bg-warm);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:600;color:var(--ink-muted);margin-top:2px;flex-shrink:0}
+.step-t{font-size:13.5px;color:var(--ink-soft);line-height:1.65;max-width:none;margin:0}
+.step-t strong{color:var(--ink)}
+.ex-refl{background:var(--bg-warm);border:1px solid var(--line);border-radius:var(--rm);padding:12px 16px;display:flex;gap:10px;align-items:flex-start}
+.refl-bar{width:3px;min-width:3px;border-radius:2px;align-self:stretch;flex-shrink:0}
+.refl-t{font-size:12.5px;color:var(--ink-muted);font-style:italic;line-height:1.62;max-width:none;margin:0}
+.refl-t strong{color:var(--ink-soft);font-style:normal}
+
+/* STATEMENT */
+.statement{padding:44px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:40px 0}
+.st-txt{font-size:clamp(19px,2.6vw,30px);font-weight:500;color:var(--ink);line-height:1.32;font-style:italic}
+.st-txt strong{font-weight:800;font-style:normal;color:var(--coral)}
+.st-attr{margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--ink-sub);letter-spacing:.08em;text-transform:uppercase}
+
+/* REFLECTION */
+.refl-grid{display:grid;gap:10px;margin:20px 0}
+.ri{background:var(--bg);border:1px solid var(--line);border-radius:var(--rl);overflow:hidden;transition:all .2s}
+.ri:hover{box-shadow:var(--sh)}
+.ri-head{padding:10px 15px;background:var(--bg-warm);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.ri-num{width:20px;height:20px;min-width:20px;border-radius:50%;background:var(--coral);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:700;flex-shrink:0}
+.ri-q{font-size:13px;font-weight:600;color:var(--ink)}
+.ri-ans{width:100%;min-height:64px;padding:11px 15px;font-family:'Montserrat',sans-serif;font-size:13.5px;color:var(--ink);background:var(--bg);border:none;outline:none;resize:vertical;line-height:1.62}
+.ri-ans::placeholder{color:var(--ink-sub);font-style:italic}
+
+/* ACTION TABS */
+.act-tabs{display:flex;margin:22px 0 0;border-radius:var(--rl);overflow:hidden;border:1px solid var(--line)}
+.act-tab{flex:1;padding:18px 13px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;border-right:1px solid rgba(255,255,255,.12);transition:all .22s;position:relative}
+.act-tab:last-child{border-right:none}
+.at-stop{background:#8B2020}.at-start{background:var(--teal-d)}.at-cont{background:#1E307A}
+.act-tab:not(.at-act){opacity:.60}
+.act-tab.at-act{opacity:1;box-shadow:inset 0 -4px 0 rgba(255,255,255,.22)}
+.act-tab:hover:not(.at-act){opacity:.82}
+.at-lbl{font-family:'JetBrains Mono',monospace;font-size:8px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+.at-hd{font-size:19px;font-weight:800;color:#fff;line-height:1}
+.act-panels{border:1px solid var(--line);border-top:none;border-radius:0 0 var(--rl) var(--rl);overflow:hidden}
+.act-panel{display:none;padding:24px}
+.act-panel.ap-act{display:block;animation:fs .24s ease}
+.ap-intro{font-size:14.5px;font-style:italic;font-weight:300;color:var(--ink-muted);margin-bottom:16px;padding-bottom:13px;border-bottom:1px solid var(--line)}
+.ap-lbl{font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-sub);margin-bottom:6px}
+.act-ta{width:100%;min-height:86px;font-family:'Montserrat',sans-serif;font-size:14.5px;color:var(--ink);background:var(--bg-warm);border:1px solid var(--line);border-radius:var(--rm);padding:13px 15px;outline:none;resize:vertical;line-height:1.70}
+.act-ta:focus{border-color:var(--ink);background:var(--bg)}
+.act-ta::placeholder{color:var(--ink-sub);font-style:italic}
+.act-prompts{margin-top:10px;display:grid;gap:4px}
+.act-prompt{font-size:12.5px;color:var(--ink-muted);display:flex;gap:9px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--line)}
+.act-prompt:last-child{border-bottom:none}
+.ap-dot{width:5px;height:5px;min-width:5px;border-radius:50%;background:var(--coral);margin-top:6px;flex-shrink:0}
+
+/* WEEK PLAN */
+.wk-plan{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}
+.wk-card{background:var(--bg);border:1px solid var(--line);border-radius:var(--rl);overflow:hidden;transition:all .2s}
+.wk-card:hover{box-shadow:var(--sh);transform:translateY(-2px)}
+.wk-hd{padding:10px 13px;font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.wk1 .wk-hd{background:var(--coral)}.wk2 .wk-hd{background:var(--teal)}.wk3 .wk-hd{background:var(--amber)}.wk4 .wk-hd{background:var(--indigo)}
+.wk-body{padding:13px}
+.wk-focus{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.wk-act{font-size:11.5px;color:var(--ink-muted);line-height:1.55;margin-bottom:6px;max-width:none}
+.wk-met{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--ink-sub);padding-top:8px;border-top:1px solid var(--line)}
+
+/* DIVIDER */
+.divider{border:none;border-top:1px solid var(--line);margin:32px 0}
+
+/* FINALE */
+.finale{margin-top:52px;border-top:1px solid var(--line);padding-top:52px}
+.fin-kicker{font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-sub);margin-bottom:32px;display:flex;align-items:center;gap:14px}
+.fin-kicker::after{content:'';flex:1;height:1px;background:var(--line)}
+.fin-inner{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding-bottom:52px}
+.fin-q{font-size:clamp(19px,2.8vw,32px);font-weight:500;font-style:italic;color:var(--ink);line-height:1.32}
+.fin-q strong{font-style:normal;font-weight:800;color:var(--coral)}
+.fin-body{font-size:14.5px;color:var(--ink-muted);line-height:1.82;margin-bottom:20px;max-width:none}
+.fin-rule{width:32px;height:2px;background:var(--coral);margin-bottom:14px}
+.fin-coda{font-size:16px;font-style:italic;color:var(--ink);font-weight:500}
+.fin-foot{display:flex;align-items:center;justify-content:space-between;padding-top:24px;border-top:1px solid var(--line)}
+.fin-imp{font-family:'JetBrains Mono',monospace;font-size:8.5px;color:var(--ink-sub);letter-spacing:.06em}
+.fin-block{width:44px;height:5px;background:var(--coral);border-radius:3px}
+
+/* ═══════════ QUIZ ═══════════ */
+.quiz-sec{background:linear-gradient(135deg,#0C1220 0%,#141E2E 100%);border-bottom:1px solid rgba(255,255,255,.06)}
+.quiz-intro{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:var(--rl);padding:32px;margin-bottom:36px}
+.quiz-intro-ttl{font-size:22px;font-weight:800;color:#fff;margin-bottom:10px}
+.quiz-intro-body{font-size:14.5px;color:rgba(255,255,255,.50);line-height:1.75;max-width:640px;margin-bottom:18px}
+.quiz-meta{display:flex;gap:18px;flex-wrap:wrap}
+.qm-item{display:flex;align-items:center;gap:7px;font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:600;letter-spacing:.10em;text-transform:uppercase;color:rgba(184,147,90,.65)}
+.qm-dot{width:5px;height:5px;border-radius:50%;background:var(--sand)}
+.qpbar-track{background:rgba(255,255,255,.08);height:3px;border-radius:2px;margin-bottom:7px;overflow:hidden}
+.qpbar-fill{height:100%;background:linear-gradient(90deg,var(--coral),var(--sand));border-radius:2px;transition:width .4s ease}
+.qp-lbl{font-family:'JetBrains Mono',monospace;font-size:8.5px;color:rgba(255,255,255,.36);letter-spacing:.08em;margin-bottom:24px}
+.quiz-q{display:none;animation:fs .3s ease}
+.quiz-q.active{display:block}
+.qq-hdr{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.qq-num{font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:700;color:var(--coral);letter-spacing:.14em;text-transform:uppercase;flex-shrink:0}
+.qq-cat{font-family:'JetBrains Mono',monospace;font-size:8px;color:rgba(255,255,255,.28);letter-spacing:.10em;text-transform:uppercase;background:rgba(255,255,255,.06);padding:3px 9px;border-radius:12px}
+.qq-txt{font-size:19px;font-weight:700;color:#fff;line-height:1.35;margin-bottom:7px}
+.qq-sub{font-size:12.5px;color:rgba(255,255,255,.42);line-height:1.62;margin-bottom:24px}
+.quiz-opts{display:grid;gap:9px;margin-bottom:24px}
+.qopt{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);border-radius:var(--rm);padding:14px 18px;cursor:pointer;transition:all .2s;display:flex;align-items:flex-start;gap:14px;text-align:left}
+.qopt:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.20)}
+.qopt.sel{background:rgba(192,57,43,.15);border-color:rgba(192,57,43,.50)}
+.qopt.sel .qind{background:var(--coral);border-color:var(--coral)}
+.qopt.sel .qind::after{opacity:1}
+.qind{width:16px;height:16px;min-width:16px;border-radius:50%;border:1.5px solid rgba(255,255,255,.28);margin-top:2px;flex-shrink:0;position:relative;transition:all .2s}
+.qind::after{content:'';position:absolute;inset:3px;border-radius:50%;background:#fff;opacity:0;transition:opacity .2s}
+.qopt-txt{font-size:13.5px;color:rgba(255,255,255,.76);line-height:1.52;font-weight:500}
+.qopt-sub{font-size:11.5px;color:rgba(255,255,255,.36);margin-top:2px;display:block}
+.sl-wrap{margin-bottom:24px}
+.sl-lbl{font-size:13.5px;font-weight:600;color:rgba(255,255,255,.76);margin-bottom:14px;line-height:1.5}
+.sl-row{display:flex;align-items:center;gap:12px}
+.sl-mn,.sl-mx{font-family:'JetBrains Mono',monospace;font-size:8.5px;color:rgba(255,255,255,.35);white-space:nowrap;min-width:52px}
+.sl-mx{text-align:right}
+input[type=range]{flex:1;-webkit-appearance:none;height:4px;border-radius:2px;background:rgba(255,255,255,.14);outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--coral);cursor:pointer;box-shadow:0 2px 7px rgba(192,57,43,.48);transition:transform .15s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.15)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--coral);cursor:pointer;border:none}
+.sl-bubble{min-width:32px;height:32px;border-radius:50%;background:var(--coral);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .15s}
+.sl-extr{display:flex;justify-content:space-between;margin-top:6px;padding:0 30px}
+.sl-ext{font-size:11px;color:rgba(255,255,255,.30);font-style:italic}
+.msl-item{margin-bottom:16px}
+.msl-lbl{font-size:12.5px;color:rgba(255,255,255,.62);margin-bottom:7px;font-weight:500}
+.quiz-nav{display:flex;align-items:center;justify-content:space-between;padding-top:7px;border-top:1px solid rgba(255,255,255,.08);margin-top:10px}
+.qbtn{padding:11px 24px;border-radius:var(--rm);font-family:'Montserrat',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer;transition:all .2s;border:none}
+.qbtn-back{background:rgba(255,255,255,.08);color:rgba(255,255,255,.55)}
+.qbtn-back:hover{background:rgba(255,255,255,.14);color:rgba(255,255,255,.88)}
+.qbtn-next{background:var(--coral);color:#fff;box-shadow:0 4px 16px rgba(192,57,43,.32)}
+.qbtn-next:hover{background:var(--coral-d);transform:translateY(-1px)}
+.qbtn-next:disabled{background:rgba(255,255,255,.10);color:rgba(255,255,255,.28);cursor:not-allowed;transform:none;box-shadow:none}
+.qskip{font-family:'JetBrains Mono',monospace;font-size:8px;color:rgba(255,255,255,.22);letter-spacing:.06em}
+
+/* RESULTS */
+#qResults{display:none}
+.res-hero{background:linear-gradient(135deg,#0C1220,#1A2B3C);border-radius:var(--rl);padding:44px;margin-bottom:28px;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.res-hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.018) 1px,transparent 0);background-size:22px 22px;pointer-events:none}
+.res-kicker{font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(184,147,90,.72);margin-bottom:12px;position:relative;z-index:1}
+.res-pname{font-size:clamp(24px,3.8vw,44px);font-weight:800;color:#fff;line-height:1.1;letter-spacing:-.02em;margin-bottom:12px;position:relative;z-index:1}
+.res-ptag{display:inline-flex;align-items:center;gap:7px;background:rgba(192,57,43,.20);border:1px solid rgba(192,57,43,.38);border-radius:20px;padding:5px 14px;margin-bottom:18px;position:relative;z-index:1}
+.res-ptag-txt{font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:700;letter-spacing:.10em;color:rgba(255,150,130,.88);text-transform:uppercase}
+.res-desc{font-size:15px;color:rgba(255,255,255,.56);line-height:1.72;max-width:620px;position:relative;z-index:1}
+.dim-scores{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;border-radius:var(--rl);overflow:hidden;margin-bottom:28px}
+.ds-card{padding:26px 22px;background:rgba(255,255,255,.05)}
+.ds-coral{border-top:3px solid var(--coral)}.ds-teal{border-top:3px solid #3DADA0}.ds-indigo{border-top:3px solid #AAB8FF}
+.ds-lbl{font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+.ds-coral .ds-lbl{color:rgba(255,150,130,.78)}.ds-teal .ds-lbl{color:rgba(102,217,204,.78)}.ds-indigo .ds-lbl{color:rgba(170,184,255,.78)}
+.ds-val{font-size:44px;font-weight:800;line-height:1;margin-bottom:7px}
+.ds-coral .ds-val{color:#FF8070}.ds-teal .ds-val{color:#66D9CC}.ds-indigo .ds-val{color:#AAB8FF}
+.ds-track{height:4px;background:rgba(255,255,255,.10);border-radius:3px;overflow:hidden;margin-bottom:5px}
+.ds-fill{height:100%;border-radius:3px;transition:width 1s ease .5s}
+.ds-coral .ds-fill{background:#FF8070}.ds-teal .ds-fill{background:#66D9CC}.ds-indigo .ds-fill{background:#AAB8FF}
+.ds-sub{font-size:11.5px;color:rgba(255,255,255,.38)}
+.tool-recs{display:grid;gap:12px;margin:20px 0}
+.trc{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:var(--rl);padding:20px 22px;display:flex;align-items:flex-start;gap:16px;transition:all .2s}
+.trc:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16)}
+.trc-rank{font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:700;color:var(--coral);min-width:20px;margin-top:2px}
+.trc-logo{width:36px;height:36px;border-radius:7px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:700;color:rgba(255,255,255,.52);flex-shrink:0}
+.trc-name{font-size:15px;font-weight:700;color:#fff;margin-bottom:4px}
+.trc-why{font-size:12.5px;color:rgba(255,255,255,.50);line-height:1.62;margin-bottom:7px;max-width:none}
+.trc-use{font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--sand);padding:3px 9px;background:rgba(184,147,90,.12);border-radius:12px;display:inline-block}
+.res-plan{display:grid;gap:9px;margin:18px 0}
+.rp-item{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:var(--rm);padding:14px 18px;display:flex;gap:12px;align-items:flex-start}
+.rp-wk{font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:700;color:var(--coral);min-width:50px;letter-spacing:.08em;text-transform:uppercase;margin-top:2px;flex-shrink:0}
+.rp-ttl{font-size:13.5px;font-weight:700;color:rgba(255,255,255,.82);margin-bottom:3px}
+.rp-body{font-size:12.5px;color:rgba(255,255,255,.42);max-width:none;margin:0;line-height:1.58}
+.res-h2{color:rgba(255,255,255,.82);font-size:19px;margin:24px 0 13px}
+.quiz-restart{display:block;margin:24px auto 0;background:rgba(255,255,255,.08);color:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.14);border-radius:var(--rm);padding:11px 26px;font-family:'Montserrat',sans-serif;font-size:12.5px;font-weight:600;cursor:pointer;transition:all .2s}
+.quiz-restart:hover{background:rgba(255,255,255,.14);color:#fff}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  :root{--nav-w:0px}
+  .sidebar{display:none}
+  .pbar{left:0}
+  section{padding:46px 18px}
+  .cv-body{grid-template-columns:1fr}
+  .cv-left{border-right:none;border-bottom:1px solid rgba(255,255,255,.06);padding:40px 20px}
+  .cv-right{padding:20px 20px 40px}
+  .g2,.g3,.g4,.bes,.ai-lev,.fw-mods{grid-template-columns:1fr}
+  .bes-col,.al-col,.fw-mod{border-right:none;border-bottom:1px solid var(--line)}
+  .bes-col:last-child,.al-col:last-child,.fw-mod:last-child{border-bottom:none}
+  .paradigm{grid-template-columns:1fr}
+  .par-div{display:none}
+  .pillars{flex-direction:column}
+  .pil{flex:none!important}
+  .mx-body{grid-template-columns:1fr}
+  .mx-yax{display:none}
+  .mx-quads{grid-column:1}
+  .tool-cards{grid-template-columns:1fr}
+  .wk-plan{grid-template-columns:1fr 1fr}
+  .act-tabs{flex-direction:column}
+  .act-tab{border-right:none;border-bottom:1px solid rgba(255,255,255,.10)}
+  .era-metrics{grid-template-columns:1fr 1fr}
+  .dim-scores{grid-template-columns:1fr}
+  .fin-inner{grid-template-columns:1fr;gap:28px}
+}
+@media(max-width:480px){
+  section{padding:34px 14px}
+  .cv-left,.cv-right{padding:28px 14px}
+  .wk-plan{grid-template-columns:1fr}
+  .era-metrics{grid-template-columns:1fr}
+  h2{font-size:18px}
+  .sec-title{font-size:24px}
+}
+</style>
+</head>
+<body>
+
+<nav class="sidebar">
+  <div class="sb-logo">
+    <div class="sb-mark"><div class="sb-mark-block"></div><div class="sb-mark-text">Executive Ed.</div></div>
+    <span class="sb-title">Time Management<br>Executive Manual</span>
+    <span class="sb-sub">Prof. Carlos Pallero · 2025</span>
+  </div>
+  <div class="sb-nav">
+    <div class="sb-lbl">Contents</div>
+    <a href="#cover" class="nav-link"><span class="nav-num">—</span>Cover</a>
+    <a href="#s1"    class="nav-link"><span class="nav-num">01</span>Framework</a>
+    <a href="#s2"    class="nav-link"><span class="nav-num">02</span>Digital Era</a>
+    <a href="#s3"    class="nav-link"><span class="nav-num">03</span>Three Pillars</a>
+    <a href="#s4"    class="nav-link"><span class="nav-num">04</span>Personal Resources</a>
+    <a href="#s5"    class="nav-link"><span class="nav-num">05</span>Methodological Resources</a>
+    <a href="#s6"    class="nav-link"><span class="nav-num">06</span>Technological Resources</a>
+    <a href="#s7"    class="nav-link"><span class="nav-num">07</span>Application</a>
+    <a href="#s8"    class="nav-link"><span class="nav-num">08</span>Action Plan</a>
+    <a href="#s9"    class="nav-link"><span class="nav-num">★</span>Your AI Profile</a>
+  </div>
+  <div class="sb-foot"><p>Prof. Carlos Pallero<br>Executive Education · 2025<br>Confidential</p></div>
+</nav>
+
+<div class="pbar"><div class="pfill" id="pf"></div></div>
+<button class="btt" id="btt">↑</button>
+
+<div class="main">
+
+<!-- COVER -->
+<div class="cover" id="cover">
+  <div class="cv-accent" aria-hidden="true">
+    <svg viewBox="0 0 560 900" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;position:absolute;top:0;left:0;" preserveAspectRatio="xMidYMid slice">
+      <defs><linearGradient id="cg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#C0392B" stop-opacity=".18"/><stop offset="100%" stop-color="#C0392B" stop-opacity="0"/></linearGradient></defs>
+      <polygon points="180,0 560,0 560,900 0,900" fill="url(#cg1)"/>
+      <polygon points="280,0 560,0 560,460 180,900 120,900" fill="rgba(192,57,43,0.10)"/>
+      <line x1="200" y1="0" x2="200" y2="900" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+      <line x1="0" y1="300" x2="560" y2="300" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+      <line x1="200" y1="0" x2="0" y2="600" stroke="rgba(192,57,43,0.14)" stroke-width="1.5"/>
+      <circle cx="480" cy="180" r="60" fill="none" stroke="rgba(184,147,90,0.08)" stroke-width="1"/>
+      <circle cx="480" cy="180" r="4" fill="rgba(184,147,90,0.25)"/>
+    </svg>
+  </div>
+  <div class="cv-bar">
+    <span class="cv-bar-lbl">Executive Education · Leadership Series · 2025</span>
+    <span class="cv-bar-badge">Participant Manual</span>
+  </div>
+  <div class="cv-body">
+    <div class="cv-left">
+      <div class="cv-eyebrow">Post-Session Reference Manual</div>
+      <span class="cv-title">TIME</span>
+      <span class="cv-title">MANAGE&shy;MENT</span>
+      <div class="cv-sub">for Executive Productivity</div>
+      <div class="cv-div"></div>
+      <div class="cv-author">Prof. <strong>Carlos Pallero</strong></div>
+      <div class="cv-badge"><div class="cv-badge-dot"></div><span class="cv-badge-txt">AI-Enhanced Learning Artifact</span></div>
+    </div>
+    <div class="cv-right">
+      <svg viewBox="0 0 340 210" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:320px;height:auto;display:block;margin-bottom:24px;opacity:.86;" aria-hidden="true">
+        <line x1="20" y1="105" x2="320" y2="105" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+        <circle cx="82" cy="105" r="34" fill="none" stroke="rgba(192,57,43,.42)" stroke-width="1.5"/>
+        <circle cx="82" cy="105" r="20" fill="rgba(192,57,43,0.12)"/><circle cx="82" cy="105" r="6" fill="rgba(192,57,43,0.85)"/>
+        <circle cx="170" cy="105" r="42" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.5"/>
+        <circle cx="170" cy="105" r="26" fill="rgba(255,255,255,0.05)"/><circle cx="170" cy="105" r="7" fill="rgba(255,255,255,0.55)"/>
+        <circle cx="258" cy="105" r="34" fill="none" stroke="rgba(13,107,94,.42)" stroke-width="1.5"/>
+        <circle cx="258" cy="105" r="20" fill="rgba(13,107,94,0.12)"/><circle cx="258" cy="105" r="6" fill="rgba(13,107,94,0.85)"/>
+        <text x="82" y="152" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7" fill="rgba(192,57,43,.78)" font-weight="600" letter-spacing="1">PERSONAL</text>
+        <text x="170" y="160" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="6" fill="rgba(255,255,255,.45)" font-weight="600" letter-spacing="0.5">METHODOLOGICAL</text>
+        <text x="258" y="152" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7" fill="rgba(13,107,94,.78)" font-weight="600" letter-spacing="1">TECH</text>
+        <text x="170" y="190" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7.5" fill="rgba(184,147,90,.50)" font-weight="500" letter-spacing="2">HIGH PERFORMANCE</text>
+      </svg>
+      <div class="cv-pillars">
+        <div class="cv-pillar"><span class="cp-num">01</span><span class="cp-line"></span><div><div class="cp-title">Personal Resources</div><div class="cp-sub">The inner game</div></div></div>
+        <div class="cv-pillar"><span class="cp-num">02</span><span class="cp-line"></span><div><div class="cp-title">Methodological Resources</div><div class="cp-sub">Systems &amp; frameworks</div></div></div>
+        <div class="cv-pillar"><span class="cp-num">03</span><span class="cp-line"></span><div><div class="cp-title">Technological Resources</div><div class="cp-sub">AI &amp; amplification</div></div></div>
+        <div class="cv-pillar" style="border-bottom:none"><span class="cp-num">★</span><span class="cp-line"></span><div><div class="cp-title">Your AI Profile</div><div class="cp-sub">Diagnostic questionnaire</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="cv-foot">
+    <span class="cv-foot-meta"><strong>Audience:</strong> Senior Executives &amp; High-Performance Professionals</span>
+    <span class="cv-foot-meta">Confidential · For Session Use Only</span>
+  </div>
+</div>
+
+<!-- S1 -->
+<section id="s1">
+  <div class="sec-hd">
+    <div class="sec-kicker">01 — Framework</div>
+    <h1 class="sec-title">What This Programme<br>Is Really <em>About</em></h1>
+    <p class="sec-intro">Not time management. Attention management. Not efficiency. Intentionality. Not doing more — doing what matters, with full presence.</p>
+  </div>
+  <h2>The Three-Dimension Productivity Framework</h2>
+  <p>High performance requires the integration of three interdependent dimensions. When any one of them fails, the entire system degrades.</p>
+  <div class="fw-mods">
+    <div class="fw-mod fw-1"><div class="fw-ghost">P</div><div class="fw-num">01 — Inner Game</div><div class="fw-ttl">Personal Resources</div><div class="fw-sub">The inner foundation of all sustainable productivity</div><ul class="fw-list"><li>Attention management &amp; mindfulness</li><li>Emotional intelligence</li><li>Energy and cognitive recovery</li><li>Self-awareness and self-regulation</li></ul></div>
+    <div class="fw-mod fw-2"><div class="fw-ghost">M</div><div class="fw-num">02 — Systems</div><div class="fw-ttl">Methodological Resources</div><div class="fw-sub">Systems that convert intention into consistent execution</div><ul class="fw-list"><li>Eisenhower Priority Matrix</li><li>Root cause analysis</li><li>Weekly planning ritual</li><li>Structured Deep Work</li></ul></div>
+    <div class="fw-mod fw-3"><div class="fw-ghost">T</div><div class="fw-num">03 — Amplification</div><div class="fw-ttl">Technological Resources</div><div class="fw-sub">Tools that expand and amplify cognitive capacity</div><ul class="fw-list"><li>AI capture &amp; organisation</li><li>Intelligent scheduling</li><li>Focus protection apps</li><li>Advanced cognitive AI</li></ul></div>
+  </div>
+  <h2>The Productivity Illusion: Busy, Effective, or Strategic?</h2>
+  <div class="bes">
+    <div class="bes-col bes-busy"><div class="bes-ghost">1</div><div class="bes-lv">Level 01</div><div class="bes-ttl">Busy</div><p class="bes-body">Constant activity. Full calendar, endless task lists, little clarity on what actually matters. Reactive by default.</p><ul class="bes-items"><li>Answers every message within minutes</li><li>Confuses speed with productivity</li><li>Feels exhausted but not accomplished</li><li>Measures effort, not impact</li></ul></div>
+    <div class="bes-col bes-eff"><div class="bes-ghost">2</div><div class="bes-lv">Level 02</div><div class="bes-ttl">Effective</div><p class="bes-body">Tasks completed well. Operational control and reliable execution. Necessary, but not yet a competitive differentiator.</p><ul class="bes-items"><li>Delivers consistently on commitments</li><li>Manages time with some structure</li><li>Has systems, applies them inconsistently</li><li>Measures completion, not leverage</li></ul></div>
+    <div class="bes-col bes-strat"><div class="bes-badge">Target State</div><div class="bes-ghost">3</div><div class="bes-lv">Level 03</div><div class="bes-ttl">Strategic</div><p class="bes-body">Focus on what creates disproportionate impact. Protects attention deliberately. Leads through presence, not volume of activity.</p><ul class="bes-items"><li>Prioritises ruthlessly around highest leverage</li><li>Says no by design, not by accident</li><li>Uses AI and systems to amplify output</li><li>Measures outcomes, not hours</li></ul></div>
+  </div>
+  <div class="callout c-coral"><div class="cl-lbl">The Honest Question</div><p class="cl-txt">At which level do you spend the majority of your professional time? Most senior executives, if honest, will say Level 1 or 2 — not Level 3.</p><p class="cl-sub">This programme is designed to shift that balance toward Strategic — systematically and sustainably.</p></div>
+</section>
+
+<!-- S2 -->
+<section id="s2" class="bg-warm">
+  <div class="sec-hd">
+    <div class="sec-kicker">02 — Context</div>
+    <h1 class="sec-title">Time Management<br>in the Digital Era</h1>
+    <p class="sec-intro">The context has changed fundamentally. Understanding the environment is the first step toward transforming it into strategic advantage.</p>
+  </div>
+  <div class="era-dash">
+    <div class="era-dash-ttl">The Executive's Daily Reality — Data Overview</div>
+    <div class="era-metrics">
+      <div class="era-m em-coral"><div class="era-m-bar"></div><div class="era-m-val">86</div><div class="era-m-lbl">Daily interruptions on average</div><div class="era-m-src">UC Irvine Research</div><div class="era-m-track"><div class="era-m-fill"></div></div></div>
+      <div class="era-m em-amber"><div class="era-m-bar"></div><div class="era-m-val">23'</div><div class="era-m-lbl">Minutes to recover after each interruption</div><div class="era-m-src">Cognitive load research</div><div class="era-m-track"><div class="era-m-fill"></div></div></div>
+      <div class="era-m em-indigo"><div class="era-m-bar"></div><div class="era-m-val">47%</div><div class="era-m-lbl">Of time not thinking about the current task</div><div class="era-m-src">Harvard, Killingsworth 2010</div><div class="era-m-track"><div class="era-m-fill"></div></div></div>
+      <div class="era-m em-teal"><div class="era-m-bar"></div><div class="era-m-val">67%</div><div class="era-m-lbl">Of executive time in meetings or email</div><div class="era-m-src">Not in deep or strategic work</div><div class="era-m-track"><div class="era-m-fill"></div></div></div>
+    </div>
+  </div>
+  <h2>The Great Paradigm Shift</h2>
+  <div class="paradigm">
+    <div class="par-panel par-old"><div class="par-kicker">Old Paradigm — Fading</div><div class="par-head">Time Management</div><ul class="par-list"><li><span></span>Time is the scarce resource</li><li><span></span>More tasks completed = more productive</li><li><span></span>Speed as the primary virtue</li><li><span></span>Always available, always connected</li><li><span></span>Activity metrics: emails sent, meetings held</li></ul></div>
+    <div class="par-div"><div class="pd-arr">→</div><div class="pd-lbl">Transition</div></div>
+    <div class="par-panel par-new"><div class="par-kicker">New Paradigm — Emerging</div><div class="par-head">Attention Management</div><ul class="par-list"><li><span></span>Attention is the scarce resource</li><li><span></span>Impact created = true productivity</li><li><span></span>Depth as competitive advantage</li><li><span></span>Boundaries protect strategic work</li><li><span></span>Outcome metrics: results, leverage, decisions</li></ul></div>
+  </div>
+  <div class="statement"><p class="st-txt">"The goal is not to manage time. It is to <strong>transform time into a strategic asset</strong> — by aligning attention, decisions, and tools around what genuinely matters."</p><div class="st-attr">Programme Guiding Principle — Prof. Carlos Pallero</div></div>
+</section>
+
+<!-- S3 -->
+<section id="s3">
+  <div class="sec-hd">
+    <div class="sec-kicker">03 — Framework</div>
+    <h1 class="sec-title">The Three Pillars of<br><em>High Performance</em></h1>
+    <p class="sec-intro">An integrated model describing how elite professionals organise productive capacity. Each pillar is necessary. None is sufficient on its own.</p>
+  </div>
+  <div class="pillars">
+    <div class="pil p1"><div class="pil-bg">P</div><div class="pil-num">01 / Inner Game</div><div class="pil-tag">Personal</div><div class="pil-ttl">Personal<br>Resources</div><p class="pil-sub">The inner foundation of all sustainable productivity</p><ul class="pil-items"><li>Attention management</li><li>Emotional intelligence</li><li>Mindfulness &amp; focus</li><li>Energy and recovery</li></ul></div>
+    <div class="pil p2"><div class="pil-bg">M</div><div class="pil-num">02 / Systems</div><div class="pil-tag">Methodological</div><div class="pil-ttl">Methodological<br>Resources</div><p class="pil-sub">Systems that convert intention into consistent execution</p><ul class="pil-items"><li>Eisenhower Matrix</li><li>Root cause analysis</li><li>Weekly planning ritual</li><li>Deep Work blocks</li></ul></div>
+    <div class="pil p3"><div class="pil-bg">T</div><div class="pil-num">03 / AI &amp; Tools</div><div class="pil-tag">Technological</div><div class="pil-ttl">Technological<br>Resources</div><p class="pil-sub">Tools that expand and amplify human capacity</p><ul class="pil-items"><li>AI capture &amp; organisation</li><li>Intelligent scheduling</li><li>Focus protection apps</li><li>Cognitive AI systems</li></ul></div>
+  </div>
+  <div class="g3">
+    <div class="callout c-coral" style="margin:0"><div class="cl-lbl">Without Inner Game</div><p class="cl-txt" style="font-size:14px">No energy or focus to execute even the world's best system.</p><p class="cl-sub">Burnout neutralises any methodology.</p></div>
+    <div class="callout c-teal" style="margin:0"><div class="cl-lbl">Without Systems</div><p class="cl-txt" style="font-size:14px">Effort is wasted on the wrong priorities at the wrong time.</p><p class="cl-sub">High energy in the wrong direction is worse than moderate energy well directed.</p></div>
+    <div class="callout c-amber" style="margin:0"><div class="cl-lbl">Without Technology</div><p class="cl-txt" style="font-size:14px">The capacity to scale and automate remains entirely untapped.</p><p class="cl-sub">In the AI era, ignoring these tools is a growing competitive disadvantage.</p></div>
+  </div>
+</section>
+
+<!-- S4 -->
+<section id="s4" class="bg-cool">
+  <div class="sec-hd">
+    <div class="sec-kicker">04 — Personal Resources</div>
+    <h1 class="sec-title">The Inner<br><em>Game</em></h1>
+    <p class="sec-intro">The most overlooked dimension — and the most powerful. Mastery of internal states separates the reactive executive from the strategic one.</p>
+  </div>
+  <h2>4.1 Attention Management and Mindfulness</h2>
+  <div class="callout c-teal"><div class="cl-lbl">Scientific Evidence</div><p class="cl-txt">Eight weeks of 10-minute daily mindfulness practice produce measurable structural changes in the prefrontal cortex — the region central to attention and executive decision-making.</p><p class="cl-sub">— Sara Lazar, Harvard Medical School</p></div>
+  <div class="ex-box">
+    <div class="ex-head" style="background:var(--coral)"><div class="ex-head-lbl">Exercise · The 2-Minute Reset</div></div>
+    <div class="ex-body">
+      <ol class="ex-steps">
+        <li class="ex-step"><span class="step-n">1</span><p class="step-t"><strong>Find a stable position</strong> — seated upright, feet flat on the floor, hands resting on your knees.</p></li>
+        <li class="ex-step"><span class="step-n">2</span><p class="step-t"><strong>Close your eyes</strong> or soften your gaze downward at about 45 degrees.</p></li>
+        <li class="ex-step"><span class="step-n">3</span><p class="step-t"><strong>Direct attention to the breath</strong> — the physical sensation of air entering and leaving. Do not force a rhythm.</p></li>
+        <li class="ex-step"><span class="step-n">4</span><p class="step-t"><strong>When the mind wanders</strong> — and it will — notice where it went and gently return. <em>This return is the exercise.</em></p></li>
+        <li class="ex-step"><span class="step-n">5</span><p class="step-t"><strong>After two minutes</strong>, open your eyes slowly and reorient before resuming work.</p></li>
+      </ol>
+      <div class="ex-refl"><div class="refl-bar" style="background:var(--coral)"></div><p class="refl-t"><strong>Impact:</strong> Reduces accumulated cognitive load · Improves mental clarity · Elevates decision quality in the following work block.</p></div>
+    </div>
+  </div>
+  <h2>4.2 Emotional Intelligence and Productivity</h2>
+  <div class="statement"><p class="st-txt">"Most productivity problems are not time problems. They are <strong>emotional management problems</strong> — and most professionals have never been told that."</p><div class="st-attr">Core Insight — Prof. Carlos Pallero</div></div>
+  <h3>The Four Executive Disguises — Click to explore</h3>
+  <div>
+    <div class="acc-item"><button class="acc-trig" onclick="toggleAcc(this)"><span>Perfectionism disguised as quality</span><span class="acc-arr">⌄</span></button><div class="acc-body"><p style="max-width:none;font-size:14px;color:var(--ink-soft);line-height:1.78">The work is never quite ready. The real driver is not excellence — it is <strong>fear of being judged as inadequate</strong>. Perfectionism protects the ego at the cost of execution speed and team trust.</p><div style="background:var(--coral-lt);border-radius:var(--rm);padding:10px 14px;margin-top:10px;font-size:12.5px;color:var(--ink-soft)"><strong style="color:var(--coral)">First intervention:</strong> Define "good enough" before you start, not after. Ship at 80% and iterate.</div></div></div>
+    <div class="acc-item"><button class="acc-trig" onclick="toggleAcc(this)"><span>Overcommitment disguised as collaboration</span><span class="acc-arr">⌄</span></button><div class="acc-body"><p style="max-width:none;font-size:14px;color:var(--ink-soft);line-height:1.78">A full calendar signals importance. The real driver is <strong>discomfort with disappointing others</strong>. Overcommitment dilutes focus and degrades quality across everything.</p><div style="background:var(--coral-lt);border-radius:var(--rm);padding:10px 14px;margin-top:10px;font-size:12.5px;color:var(--ink-soft)"><strong style="color:var(--coral)">First intervention:</strong> Default to "no" and require a clear strategic reason to say yes.</div></div></div>
+    <div class="acc-item"><button class="acc-trig" onclick="toggleAcc(this)"><span>Reactivity disguised as responsiveness</span><span class="acc-arr">⌄</span></button><div class="acc-body"><p style="max-width:none;font-size:14px;color:var(--ink-soft);line-height:1.78">Being immediately reachable looks like leadership. The real driver is <strong>anxiety about being out of control</strong>. Reactive mode makes urgency the tyrant, eliminating space for strategic thinking.</p><div style="background:var(--coral-lt);border-radius:var(--rm);padding:10px 14px;margin-top:10px;font-size:12.5px;color:var(--ink-soft)"><strong style="color:var(--coral)">First intervention:</strong> Schedule response windows. Make yourself structurally unavailable during deep work.</div></div></div>
+    <div class="acc-item"><button class="acc-trig" onclick="toggleAcc(this)"><span>Urgency addiction disguised as productivity</span><span class="acc-arr">⌄</span></button><div class="acc-body"><p style="max-width:none;font-size:14px;color:var(--ink-soft);line-height:1.78">Crisis mode feels energising and purposeful. The real driver is <strong>avoidance of the slower, harder strategic work</strong>. The urgent provides immediate reward; the important requires delayed gratification.</p><div style="background:var(--coral-lt);border-radius:var(--rm);padding:10px 14px;margin-top:10px;font-size:12.5px;color:var(--ink-soft)"><strong style="color:var(--coral)">First intervention:</strong> Notice when you feel productive but haven't advanced any of your top 3 outcomes. That feeling is the signal.</div></div></div>
+  </div>
+</section>
+
+<!-- S5 -->
+<section id="s5" class="bg-warm">
+  <div class="sec-hd">
+    <div class="sec-kicker">05 — Methodological Resources</div>
+    <h1 class="sec-title">Systems &amp;<br>Frameworks</h1>
+    <p class="sec-intro">The systems and frameworks that convert intention into consistent execution. The difference between executives who know what to do — and those who actually do it.</p>
+  </div>
+
+  <!-- METHOD SELECTOR TABS -->
+  <div style="display:flex;gap:3px;margin-bottom:0;flex-wrap:wrap" id="methTabs">
+    <button class="meth-tab meth-act" data-target="meth1" onclick="switchMeth(this)">
+      <span class="mt-num">01</span><span class="mt-name">Eisenhower Matrix</span>
+    </button>
+    <button class="meth-tab" data-target="meth2" onclick="switchMeth(this)">
+      <span class="mt-num">02</span><span class="mt-name">Eat the Frog</span>
+    </button>
+    <button class="meth-tab" data-target="meth3" onclick="switchMeth(this)">
+      <span class="mt-num">03</span><span class="mt-name">Getting Things Done</span>
+    </button>
+    <button class="meth-tab" data-target="meth4" onclick="switchMeth(this)">
+      <span class="mt-num">04</span><span class="mt-name">Ishikawa Fishbone</span>
+    </button>
+  </div>
+
+  <!-- METH 1: EISENHOWER -->
+  <div class="meth-panel active" id="meth1">
+    <div class="meth-intro">
+      <div class="meth-intro-inner">
+        <div class="meth-tag">Priority Framework</div>
+        <h2 style="margin-top:6px;margin-bottom:10px">Eisenhower Priority Matrix</h2>
+        <p>The foundational decision filter for executive prioritisation. It separates activity from impact — revealing where your time actually creates value versus where it merely creates motion.</p>
+        <div class="meth-origin">Created by Dwight D. Eisenhower · Popularised by Stephen Covey in <em>The 7 Habits of Highly Effective People</em></div>
+      </div>
+      <div class="meth-when">
+        <div class="meth-when-ttl">When to use it</div>
+        <ul class="meth-when-list">
+          <li>Your task list feels overwhelming and undifferentiated</li>
+          <li>You spend most time reacting instead of choosing</li>
+          <li>You want to reclaim strategic thinking time</li>
+          <li>Weekly planning and priority-setting sessions</li>
+        </ul>
+      </div>
+    </div>
+    <div class="matrix-c">
+      <div class="mx-hrow"><div></div><div class="mx-albl">Urgent</div><div class="mx-albl">Not Urgent</div></div>
+      <div class="mx-body">
+        <div class="mx-yax"><span class="mx-ylbl">Important</span><span class="mx-ylbl">Not Important</span></div>
+        <div class="mx-quads">
+          <div class="mq mq1"><div class="mq-tbar"></div><div class="mq-qlbl">Quadrant I</div><div class="mq-act">Do First</div><p class="mq-desc">Real crises, immovable deadlines, genuine emergencies. Necessary — not sustainable as a default mode.</p></div>
+          <div class="mq mq2"><div class="mq-tbar"></div><div class="mq-qlbl">Quadrant II — Strategic Zone</div><div class="mq-act">Schedule</div><p class="mq-desc">Strategy, development, key relationships, innovation. Where real leadership is exercised.</p><span class="mq-hint">Protect This</span></div>
+          <div class="mq mq3"><div class="mq-tbar"></div><div class="mq-qlbl">Quadrant III</div><div class="mq-act">Delegate</div><p class="mq-desc">Interruptions, low-relevance meetings, requests better handled by others.</p></div>
+          <div class="mq mq4"><div class="mq-tbar"></div><div class="mq-qlbl">Quadrant IV</div><div class="mq-act">Eliminate</div><p class="mq-desc">Time wasters, aimless scrolling, activities that add no value to anyone.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="callout c-teal"><div class="cl-lbl">The Quadrant II Paradox</div><p class="cl-txt">Every hour invested in Q2 — important, not urgent — reduces future Q1 crises. Leaders who live in permanent crisis mode do so because they never invest time in preventing those crises.</p><p class="cl-sub">Q2 activities: strategic planning, team development, relationship building, professional growth, health and recovery.</p></div>
+    <div class="meth-exercise">
+      <div class="me-kicker">Quick Exercise</div>
+      <div class="me-title">Your Weekly Quadrant Audit</div>
+      <p class="me-body">Take last week's calendar and task list. Classify each item into one of the four quadrants. Calculate the percentage of time in each. Most executives discover less than 15% is in Q2. That single number is your baseline — and your opportunity.</p>
+    </div>
+  </div>
+
+  <!-- METH 2: EAT THE FROG -->
+  <div class="meth-panel" id="meth2">
+    <div class="meth-intro">
+      <div class="meth-intro-inner">
+        <div class="meth-tag">Execution Framework</div>
+        <h2 style="margin-top:6px;margin-bottom:10px">Eat the Frog</h2>
+        <p>A deceptively simple but powerful principle: identify your single most important and challenging task each day — the one you are most likely to procrastinate on — and do it first, before anything else.</p>
+        <div class="meth-origin">Attributed to Mark Twain · Developed by Brian Tracy in <em>Eat That Frog! 21 Great Ways to Stop Procrastinating</em></div>
+      </div>
+      <div class="meth-when">
+        <div class="meth-when-ttl">When to use it</div>
+        <ul class="meth-when-list">
+          <li>You consistently postpone your most important tasks</li>
+          <li>Urgency and email consume your highest-energy hours</li>
+          <li>You end the day busy but not meaningfully advanced</li>
+          <li>You need a simple daily ritual with immediate impact</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Visual frog diagram -->
+    <div class="frog-visual">
+      <div class="frog-spine"></div>
+      <div class="frog-steps">
+        <div class="frog-step fs1">
+          <div class="fs-num">01</div>
+          <div class="fs-content">
+            <div class="fs-title">Identify Your Frog</div>
+            <p class="fs-body">The night before or first thing each morning, identify the ONE task that — if completed — would make the biggest difference. It is usually the one you feel most resistance toward.</p>
+          </div>
+        </div>
+        <div class="frog-step fs2">
+          <div class="fs-num">02</div>
+          <div class="fs-content">
+            <div class="fs-title">Eat It First</div>
+            <p class="fs-body">Do not check email, do not open Slack, do not attend to anything else. The frog is the first thing you touch. This requires a non-negotiable commitment to protecting your first 60–90 minutes.</p>
+          </div>
+        </div>
+        <div class="frog-step fs3">
+          <div class="fs-num">03</div>
+          <div class="fs-content">
+            <div class="fs-title">One Frog Per Day</div>
+            <p class="fs-body">If you have two important tasks, the uglier one goes first. If you face a full plate, remember: swallowing the frog whole is painful; swallowing it piece by piece every day is worse.</p>
+          </div>
+        </div>
+        <div class="frog-step fs4">
+          <div class="fs-num">04</div>
+          <div class="fs-content">
+            <div class="fs-title">Protect the Habit</div>
+            <p class="fs-body">The frog is not a task — it is a ritual. Stack it on an existing anchor: arrive at the office, make coffee, close all tabs, open the frog. Same trigger every day builds automaticity.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="frog-contrast">
+      <div class="fc-side fc-wrong">
+        <div class="fc-label">Without the Frog</div>
+        <ul class="fc-list">
+          <li>Start the day with email</li>
+          <li>React to others' priorities</li>
+          <li>High-energy hours lost to low-value tasks</li>
+          <li>Important work postponed to "later"</li>
+          <li>"Later" never arrives</li>
+        </ul>
+      </div>
+      <div class="fc-arrow">→</div>
+      <div class="fc-side fc-right">
+        <div class="fc-label">With the Frog</div>
+        <ul class="fc-list">
+          <li>Start with your highest-impact task</li>
+          <li>Momentum carries through the day</li>
+          <li>Peak cognitive energy on peak-value work</li>
+          <li>Daily sense of meaningful progress</li>
+          <li>Procrastination structurally eliminated</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout c-coral"><div class="cl-lbl">The Executive Version</div><p class="cl-txt">Your frog is not the most urgent task. It is the task that requires the most thinking, the most courage, or has the most strategic leverage. Urgency and importance are not the same thing.</p><p class="cl-sub">Typical executive frogs: the difficult conversation you keep deferring, the strategic document that needs deep thinking, the decision that requires your undivided attention.</p></div>
+
+    <div class="meth-exercise">
+      <div class="me-kicker">Quick Exercise</div>
+      <div class="me-title">Define Tomorrow's Frog — Right Now</div>
+      <p class="me-body">Before closing this manual, write down the one task that — if completed tomorrow morning — would make the most difference this week. Not the most urgent one. The most important one. That is your frog. Block 90 minutes at the start of tomorrow's calendar. Do not negotiate with yourself.</p>
+    </div>
+  </div>
+
+  <!-- METH 3: GTD -->
+  <div class="meth-panel" id="meth3">
+    <div class="meth-intro">
+      <div class="meth-intro-inner">
+        <div class="meth-tag">Capture and Organisation System</div>
+        <h2 style="margin-top:6px;margin-bottom:10px">Getting Things Done (GTD)</h2>
+        <p>A comprehensive productivity system designed to capture every commitment, project, and idea outside the mind — freeing cognitive bandwidth for actual execution. Its core insight is that the mind is for having ideas, not holding them.</p>
+        <div class="meth-origin">Created by David Allen · Published in <em>Getting Things Done: The Art of Stress-Free Productivity</em> (2001)</div>
+      </div>
+      <div class="meth-when">
+        <div class="meth-when-ttl">When to use it</div>
+        <ul class="meth-when-list">
+          <li>Your mind is constantly full of open loops and reminders</li>
+          <li>You manage complex projects with many moving parts</li>
+          <li>You frequently forget commitments or miss follow-ups</li>
+          <li>You want a complete, trusted external system</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- GTD 5-step flow -->
+    <div class="gtd-flow">
+      <div class="gtd-step gs1">
+        <div class="gs-icon">
+          <svg viewBox="0 0 32 32" width="28" height="28"><circle cx="16" cy="16" r="12" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/><line x1="16" y1="10" x2="16" y2="16" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round"/><line x1="16" y1="16" x2="20" y2="20" stroke="rgba(255,255,255,.55)" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="gs-num">01</div>
+        <div class="gs-title">Capture</div>
+        <p class="gs-body">Collect everything that has your attention — tasks, ideas, commitments, concerns — into a single trusted inbox. Nothing lives in your head.</p>
+      </div>
+      <div class="gtd-arrow">→</div>
+      <div class="gtd-step gs2">
+        <div class="gs-icon">
+          <svg viewBox="0 0 32 32" width="28" height="28"><path d="M8 16 L14 22 L24 10" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="gs-num">02</div>
+        <div class="gs-title">Clarify</div>
+        <p class="gs-body">Process each item: Is it actionable? If yes — what is the very next physical action? If no — trash, incubate, or file as reference.</p>
+      </div>
+      <div class="gtd-arrow">→</div>
+      <div class="gtd-step gs3">
+        <div class="gs-icon">
+          <svg viewBox="0 0 32 32" width="28" height="28"><rect x="7" y="7" width="8" height="8" rx="2" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.5"/><rect x="17" y="7" width="8" height="8" rx="2" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/><rect x="7" y="17" width="8" height="8" rx="2" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/><rect x="17" y="17" width="8" height="8" rx="2" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/></svg>
+        </div>
+        <div class="gs-num">03</div>
+        <div class="gs-title">Organise</div>
+        <p class="gs-body">Put actions in the right place: Next Actions list, Projects list, Waiting For, Someday/Maybe, or Calendar. Each item has exactly one home.</p>
+      </div>
+      <div class="gtd-arrow">→</div>
+      <div class="gtd-step gs4">
+        <div class="gs-icon">
+          <svg viewBox="0 0 32 32" width="28" height="28"><path d="M16 6 L16 26 M6 16 L26 16" stroke="rgba(255,255,255,.55)" stroke-width="1.5" stroke-linecap="round"/><circle cx="16" cy="16" r="5" fill="rgba(255,255,255,.20)" stroke="rgba(255,255,255,.85)" stroke-width="1.5"/></svg>
+        </div>
+        <div class="gs-num">04</div>
+        <div class="gs-title">Reflect</div>
+        <p class="gs-body">Review your system regularly. The Weekly Review is the heartbeat of GTD — without it, the system loses trust and collapses back into chaos.</p>
+      </div>
+      <div class="gtd-arrow">→</div>
+      <div class="gtd-step gs5">
+        <div class="gs-icon">
+          <svg viewBox="0 0 32 32" width="28" height="28"><polygon points="12,8 24,16 12,24" fill="rgba(255,255,255,.85)"/></svg>
+        </div>
+        <div class="gs-num">05</div>
+        <div class="gs-title">Engage</div>
+        <p class="gs-body">Choose what to work on with confidence. Context, time available, energy level, and priority determine the optimal next action in every moment.</p>
+      </div>
+    </div>
+
+    <!-- GTD lists -->
+    <h3 style="margin-top:32px">The Five Core GTD Lists</h3>
+    <div class="gtd-lists">
+      <div class="gl-item gl-next"><div class="gl-dot"></div><div><div class="gl-name">Next Actions</div><div class="gl-desc">Concrete physical actions you can do right now — organised by context (at desk, at phone, at computer, errands)</div></div></div>
+      <div class="gl-item gl-proj"><div class="gl-dot"></div><div><div class="gl-name">Projects</div><div class="gl-desc">Any outcome requiring more than one action step. Every project must have at least one Next Action associated with it</div></div></div>
+      <div class="gl-item gl-wait"><div class="gl-dot"></div><div><div class="gl-name">Waiting For</div><div class="gl-desc">Things you've delegated or requested from others. Review weekly to follow up proactively without relying on memory</div></div></div>
+      <div class="gl-item gl-some"><div class="gl-dot"></div><div><div class="gl-name">Someday / Maybe</div><div class="gl-desc">Ideas and projects you want to consider in the future but cannot commit to now. Reviewed monthly to decide, activate or delete</div></div></div>
+      <div class="gl-item gl-ref"><div class="gl-dot"></div><div><div class="gl-name">Reference</div><div class="gl-desc">Non-actionable information you may need later. Filed for retrieval, not for action. Must be instantly searchable</div></div></div>
+    </div>
+
+    <div class="callout c-indigo"><div class="cl-lbl">The 2-Minute Rule</div><p class="cl-txt">If an action will take less than 2 minutes — do it immediately when you process it. The cost of tracking it exceeds the cost of doing it.</p><p class="cl-sub">This single rule eliminates an enormous amount of overhead that clutters most professionals' task systems.</p></div>
+
+    <div class="meth-exercise">
+      <div class="me-kicker">Quick Exercise</div>
+      <div class="me-title">The Mind Sweep — 15 Minutes</div>
+      <p class="me-body">Open a blank document. Write down every open loop currently in your head: commitments, pending decisions, things you need to do or follow up on, things worrying you. Do not filter or organise — just capture everything. This list is the raw material of your GTD inbox. Notice how much cognitive space it frees immediately.</p>
+    </div>
+  </div>
+
+  <!-- METH 4: ISHIKAWA -->
+  <div class="meth-panel" id="meth4">
+    <div class="meth-intro">
+      <div class="meth-intro-inner">
+        <div class="meth-tag">Root Cause Analysis</div>
+        <h2 style="margin-top:6px;margin-bottom:10px">Ishikawa Fishbone Diagram</h2>
+        <p>A structured visual tool for diagnosing the root causes of a productivity problem rather than treating its symptoms. It maps cause-and-effect relationships systematically — revealing why a problem persists even after repeated attempts to fix it.</p>
+        <div class="meth-origin">Created by Kaoru Ishikawa (1968) · Used globally in quality management, Lean and Six Sigma · Adapted here for executive productivity diagnosis</div>
+      </div>
+      <div class="meth-when">
+        <div class="meth-when-ttl">When to use it</div>
+        <ul class="meth-when-list">
+          <li>A productivity problem keeps recurring despite fixes</li>
+          <li>You are treating symptoms but not the underlying cause</li>
+          <li>You want to diagnose why you are not as productive as you could be</li>
+          <li>Team performance issues need structured analysis</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Fishbone SVG -->
+    <div class="fishbone-wrap">
+      <div class="fb-title">Why Am I Less Productive Than I Could Be?</div>
+      <svg class="fb-svg" viewBox="0 0 800 240" xmlns="http://www.w3.org/2000/svg" aria-label="Ishikawa fishbone diagram for productivity">
+        <!-- spine -->
+        <line x1="40" y1="120" x2="720" y2="120" stroke="#E2DDD5" stroke-width="2.5"/>
+        <!-- arrowhead -->
+        <polygon points="720,120 700,112 700,128" fill="#C0392B"/>
+        <!-- effect box -->
+        <rect x="726" y="92" width="68" height="56" rx="7" fill="#C0392B"/>
+        <text x="760" y="114" text-anchor="middle" font-family="'Montserrat',sans-serif" font-size="8.5" fill="white" font-weight="700">LOW</text>
+        <text x="760" y="127" text-anchor="middle" font-family="'Montserrat',sans-serif" font-size="8.5" fill="white" font-weight="700">PRODUC-</text>
+        <text x="760" y="140" text-anchor="middle" font-family="'Montserrat',sans-serif" font-size="8.5" fill="white" font-weight="700">TIVITY</text>
+        <!-- TOP BONES -->
+        <!-- Clarity -->
+        <line x1="140" y1="120" x2="100" y2="55" stroke="#C0392B" stroke-width="1.8"/>
+        <text x="82" y="50" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#C0392B" font-weight="700">CLARITY</text>
+        <line x1="125" y1="88" x2="104" y2="72" stroke="#C0392B" stroke-width="1" opacity=".5"/>
+        <line x1="134" y1="100" x2="112" y2="84" stroke="#C0392B" stroke-width="1" opacity=".35"/>
+        <!-- Planning -->
+        <line x1="280" y1="120" x2="240" y2="55" stroke="#A85C00" stroke-width="1.8"/>
+        <text x="224" y="50" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#A85C00" font-weight="700">PLANNING</text>
+        <line x1="265" y1="88" x2="244" y2="72" stroke="#A85C00" stroke-width="1" opacity=".5"/>
+        <line x1="274" y1="100" x2="252" y2="84" stroke="#A85C00" stroke-width="1" opacity=".35"/>
+        <!-- Delegation -->
+        <line x1="430" y1="120" x2="390" y2="55" stroke="#0D6B5E" stroke-width="1.8"/>
+        <text x="374" y="50" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#0D6B5E" font-weight="700">DELEGATION</text>
+        <line x1="415" y1="88" x2="394" y2="72" stroke="#0D6B5E" stroke-width="1" opacity=".5"/>
+        <line x1="424" y1="100" x2="402" y2="84" stroke="#0D6B5E" stroke-width="1" opacity=".35"/>
+        <!-- BOTTOM BONES -->
+        <!-- Digital -->
+        <line x1="200" y1="120" x2="160" y2="185" stroke="#2D3FAA" stroke-width="1.8"/>
+        <text x="142" y="196" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#2D3FAA" font-weight="700">DIGITAL</text>
+        <line x1="185" y1="152" x2="164" y2="168" stroke="#2D3FAA" stroke-width="1" opacity=".5"/>
+        <line x1="193" y1="140" x2="172" y2="156" stroke="#2D3FAA" stroke-width="1" opacity=".35"/>
+        <!-- Energy -->
+        <line x1="350" y1="120" x2="310" y2="185" stroke="#3D6642" stroke-width="1.8"/>
+        <text x="292" y="196" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#3D6642" font-weight="700">ENERGY</text>
+        <line x1="335" y1="152" x2="314" y2="168" stroke="#3D6642" stroke-width="1" opacity=".5"/>
+        <line x1="343" y1="140" x2="322" y2="156" stroke="#3D6642" stroke-width="1" opacity=".35"/>
+        <!-- Decisions -->
+        <line x1="500" y1="120" x2="460" y2="185" stroke="#7C3AED" stroke-width="1.8"/>
+        <text x="444" y="196" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#7C3AED" font-weight="700">DECISIONS</text>
+        <line x1="485" y1="152" x2="464" y2="168" stroke="#7C3AED" stroke-width="1" opacity=".5"/>
+        <line x1="493" y1="140" x2="472" y2="156" stroke="#7C3AED" stroke-width="1" opacity=".35"/>
+        <!-- spine dots -->
+        <circle cx="140" cy="120" r="5" fill="#C0392B"/>
+        <circle cx="200" cy="120" r="5" fill="#2D3FAA"/>
+        <circle cx="280" cy="120" r="5" fill="#A85C00"/>
+        <circle cx="350" cy="120" r="5" fill="#3D6642"/>
+        <circle cx="430" cy="120" r="5" fill="#0D6B5E"/>
+        <circle cx="500" cy="120" r="5" fill="#7C3AED"/>
+      </svg>
+
+      <!-- interactive cause cards -->
+      <div class="fb-cats" id="fbCats">
+        <div class="fb-cat" data-i="0" onclick="toggleFb(this)" style="border-top-color:#C0392B">
+          <div class="fbc-lbl" style="color:#C0392B">01 — Clarity</div>
+          <div class="fbc-ttl">Lack of Clear Priorities</div>
+          <div class="fbc-causes">No weekly outcomes · Ambiguous focus · Missing decision criteria</div>
+        </div>
+        <div class="fb-cat" data-i="1" onclick="toggleFb(this)" style="border-top-color:#A85C00">
+          <div class="fbc-lbl" style="color:#A85C00">02 — Planning</div>
+          <div class="fbc-ttl">Reactive Scheduling</div>
+          <div class="fbc-causes">No time-blocking · No weekly ritual · Calendar owned by others</div>
+        </div>
+        <div class="fb-cat" data-i="2" onclick="toggleFb(this)" style="border-top-color:#0D6B5E">
+          <div class="fbc-lbl" style="color:#0D6B5E">03 — Delegation</div>
+          <div class="fbc-ttl">Delegation Gap</div>
+          <div class="fbc-causes">Doing others' work · Micromanagement · Absence of trust systems</div>
+        </div>
+        <div class="fb-cat" data-i="3" onclick="toggleFb(this)" style="border-top-color:#2D3FAA">
+          <div class="fbc-lbl" style="color:#2D3FAA">04 — Digital</div>
+          <div class="fbc-ttl">Unmanaged Digital Environment</div>
+          <div class="fbc-causes">Uncontrolled notifications · Reactive email · No focus protection</div>
+        </div>
+        <div class="fb-cat" data-i="4" onclick="toggleFb(this)" style="border-top-color:#3D6642">
+          <div class="fbc-lbl" style="color:#3D6642">05 — Energy</div>
+          <div class="fbc-ttl">Energy Depletion</div>
+          <div class="fbc-causes">Poor sleep · No recovery · Cognitive overload across the day</div>
+        </div>
+        <div class="fb-cat" data-i="5" onclick="toggleFb(this)" style="border-top-color:#7C3AED">
+          <div class="fbc-lbl" style="color:#7C3AED">06 — Decisions</div>
+          <div class="fbc-ttl">No Criteria for Saying No</div>
+          <div class="fbc-causes">No "no" framework · Unclear priorities · Difficulty declining requests</div>
+        </div>
+
+        <!-- panels -->
+        <div class="fb-panel" id="fbp0"><div class="fbp-hd">Diagnosis — Lack of Clarity</div><p class="fbp-body">When you cannot name your top 3 outcomes for the week, you operate reactively by default. Every request feels equally important because no internal compass exists.</p><div class="fbp-action"><span class="fbp-al">First Action</span><span class="fbp-at">Every Friday afternoon: 30 minutes. Write your top 3 must-win outcomes for next week. Block time for each. Everything else is secondary.</span></div></div>
+        <div class="fb-panel" id="fbp1"><div class="fbp-hd">Diagnosis — Reactive Scheduling</div><p class="fbp-body">Without time-blocking, the calendar is owned by others. Without a weekly ritual, priorities reset to zero every Monday morning and urgency fills every slot.</p><div class="fbp-action"><span class="fbp-al">First Action</span><span class="fbp-at">Block 90-minute deep work slots before anyone else can claim them. Treat work blocks like meetings you cannot cancel.</span></div></div>
+        <div class="fb-panel" id="fbp2"><div class="fbp-hd">Diagnosis — Delegation Gap</div><p class="fbp-body">Doing work that belongs to your team is not leadership — it is an expensive form of distrust. Every hour spent on delegatable work is an hour not spent on what only you can do.</p><div class="fbp-action"><span class="fbp-al">First Action</span><span class="fbp-at">Audit your task list. Identify three items that belong to someone on your team. Hand them over fully — with context, not micromanagement.</span></div></div>
+        <div class="fb-panel" id="fbp3"><div class="fbp-hd">Diagnosis — Digital Environment</div><p class="fbp-body">An unmanaged digital environment is a continuous attention tax. Each notification costs 23 minutes of recovery. Email checked reactively turns you into a helpdesk for other people's priorities.</p><div class="fbp-action"><span class="fbp-al">First Action</span><span class="fbp-at">Enable Do Not Disturb during all deep work blocks. Check email at defined times only. Use an app blocker during focus periods.</span></div></div>
+        <div class="fb-panel" id="fbp4"><div class="fbp-hd">Diagnosis — Energy Depletion</div><p class="fbp-body">Cognitive performance drops 13% per hour of lost sleep. Physical depletion means slower thinking, worse decisions, and lower emotional resilience. Recovery is not a luxury — it is a performance input.</p><div class="fbp-action"><span class="fbp-al">First Action</span><span class="fbp-at">Treat sleep as a non-negotiable business asset. Schedule movement into your calendar. Build a transition ritual between work and rest to improve recovery quality.</span></div></div>
+        <div class="fb-panel" id="fbp5"><div class="fbp-hd">Diagnosis — No Decision Criteria</div><p class="fbp-body">Without a clear framework for saying no, every request competes equally for your attention. The absence of decision criteria means you make the same judgment call dozens of times per week, depleting willpower and creating inconsistency.</p><div class="fbp-action"><span class="fbp-al">First Action</span><span class="fbp-at">Write your personal "no criteria" — explicit conditions under which you decline. Share it with your team so they can pre-filter on your behalf.</span></div></div>
+      </div>
+      <p style="text-align:center;font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--ink-sub);margin-top:12px;letter-spacing:.06em">Click any cause card to reveal the diagnosis and first intervention</p>
+    </div>
+
+    <div class="callout c-amber"><div class="cl-lbl">The Root Cause Insight</div><p class="cl-txt">Productivity improves when we solve root causes — not symptoms. Better email management is a symptom fix. Clarifying what deserves your attention in the first place is root cause resolution.</p><p class="cl-sub">Use the Ishikawa diagram when a problem keeps recurring. If the same issue appears every week, you are solving the symptom, not the cause.</p></div>
+
+    <div class="meth-exercise">
+      <div class="me-kicker">Quick Exercise</div>
+      <div class="me-title">Your Personal Fishbone — 20 Minutes</div>
+      <p class="me-body">Draw a spine with "Why am I not as productive as I could be?" as the effect. Identify the 4–6 categories most relevant to your situation. Under each, write at least 3 contributing causes. Circle the root cause that, if resolved, would have the greatest cascading impact. That is where to focus first.</p>
+    </div>
+  </div>
+
+</section>
+
+<style>
+/* METHOD TABS */
+.meth-tab{padding:10px 20px;background:var(--bg-warm);border:1px solid var(--line);border-bottom:none;cursor:pointer;font-family:'Montserrat',sans-serif;font-size:12.5px;font-weight:600;color:var(--ink-muted);transition:all .2s;display:flex;align-items:center;gap:9px;border-radius:var(--rm) var(--rm) 0 0}
+.meth-tab:hover{background:var(--bg-cool);color:var(--ink)}
+.meth-tab.meth-act{background:var(--bg);color:var(--coral);border-color:var(--line);border-bottom-color:var(--bg);position:relative;z-index:2}
+.mt-num{font-family:'JetBrains Mono',monospace;font-size:8px;font-weight:700;letter-spacing:.10em;color:inherit;opacity:.6}
+.mt-name{font-size:12px;font-weight:600}
+.meth-panel{display:none;background:var(--bg);border:1px solid var(--line);border-radius:0 var(--rl) var(--rl) var(--rl);padding:36px;margin-bottom:4px}
+.meth-panel.active{display:block;animation:fs .25s ease}
+.meth-intro{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-bottom:32px;align-items:start}
+.meth-intro-inner p{max-width:none;margin-bottom:0}
+.meth-tag{font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--coral);margin-bottom:4px}
+.meth-origin{font-size:11.5px;color:var(--ink-sub);font-style:italic;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.meth-when{background:var(--bg-warm);border-radius:var(--rm);padding:18px 20px;border:1px solid var(--line)}
+.meth-when-ttl{font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+.meth-when-list{list-style:none}
+.meth-when-list li{font-size:12.5px;color:var(--ink-soft);padding:5px 0;border-bottom:1px solid var(--line);display:flex;gap:9px;align-items:flex-start}
+.meth-when-list li:last-child{border-bottom:none}
+.meth-when-list li::before{content:'';display:block;width:5px;height:5px;min-width:5px;border-radius:50%;background:var(--teal);margin-top:6px;flex-shrink:0}
+.meth-exercise{background:var(--indigo-lt);border:1px solid rgba(45,63,170,.15);border-radius:var(--rm);padding:20px 24px;margin-top:24px}
+.me-kicker{font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--indigo);margin-bottom:5px}
+.me-title{font-size:16px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.me-body{font-size:13.5px;color:var(--ink-soft);line-height:1.75;max-width:none;margin:0}
+
+/* EAT THE FROG */
+.frog-visual{margin:28px 0 0;position:relative}
+.frog-spine{position:absolute;left:28px;top:0;bottom:0;width:2px;background:var(--line);z-index:0}
+.frog-steps{display:grid;gap:0;position:relative;z-index:1}
+.frog-step{display:grid;grid-template-columns:56px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--line);align-items:start}
+.frog-step:last-child{border-bottom:none}
+.fs-num{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:white;flex-shrink:0}
+.fs1 .fs-num{background:var(--coral)}.fs2 .fs-num{background:var(--coral-d)}.fs3 .fs-num{background:#7B1A1A}.fs4 .fs-num{background:var(--ink)}
+.fs-title{font-size:16px;font-weight:700;color:var(--ink);margin-bottom:5px}
+.fs-body{font-size:13.5px;color:var(--ink-soft);line-height:1.72;max-width:none;margin:0}
+.frog-contrast{display:grid;grid-template-columns:1fr auto 1fr;gap:0;margin:24px 0;border:1px solid var(--line);border-radius:var(--rl);overflow:hidden}
+.fc-side{padding:24px}
+.fc-wrong{background:#FEF9F8}.fc-right{background:var(--teal-lt)}
+.fc-label{font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+.fc-wrong .fc-label{color:var(--coral)}.fc-right .fc-label{color:var(--teal)}
+.fc-list{list-style:none}
+.fc-list li{font-size:12.5px;color:var(--ink-soft);padding:5px 0;border-bottom:1px solid rgba(0,0,0,.06);display:flex;gap:9px;align-items:flex-start}
+.fc-list li:last-child{border-bottom:none}
+.fc-list li::before{content:'';display:block;width:5px;height:5px;min-width:5px;border-radius:50%;margin-top:6px;flex-shrink:0}
+.fc-wrong .fc-list li::before{background:var(--coral)}.fc-right .fc-list li::before{background:var(--teal)}
+.fc-arrow{background:var(--ink);display:flex;align-items:center;justify-content:center;padding:0 16px;font-size:18px;color:rgba(255,255,255,.45);width:52px}
+
+/* GTD */
+.gtd-flow{display:flex;align-items:stretch;gap:0;margin:28px 0;border-radius:var(--rl);overflow:hidden;border:1px solid var(--line)}
+.gtd-step{flex:1;padding:24px 18px;display:flex;flex-direction:column;align-items:flex-start;position:relative}
+.gs1{background:#1A2B3C}.gs2{background:#0A4F43}.gs3{background:#1E307A}.gs4{background:#5C3A00}.gs5{background:#7B1A1A}
+.gs-icon{margin-bottom:12px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.10);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.gs-num{font-family:'JetBrains Mono',monospace;font-size:8px;font-weight:700;color:rgba(255,255,255,.38);letter-spacing:.10em;margin-bottom:6px}
+.gs-title{font-size:14px;font-weight:700;color:#fff;margin-bottom:7px}
+.gs-body{font-size:11.5px;color:rgba(255,255,255,.55);line-height:1.65;max-width:none;margin:0}
+.gtd-arrow{background:rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;padding:0 8px;font-size:14px;color:rgba(255,255,255,.35);flex-shrink:0}
+.gtd-lists{display:grid;gap:8px;margin:14px 0}
+.gl-item{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;background:var(--bg);border:1px solid var(--line);border-radius:var(--rm);border-left:3px solid transparent}
+.gl-next{border-left-color:var(--coral)}.gl-proj{border-left-color:var(--teal)}.gl-wait{border-left-color:var(--amber)}.gl-some{border-left-color:var(--indigo)}.gl-ref{border-left-color:var(--ink-sub)}
+.gl-dot{width:8px;height:8px;min-width:8px;border-radius:50%;margin-top:5px;flex-shrink:0}
+.gl-next .gl-dot{background:var(--coral)}.gl-proj .gl-dot{background:var(--teal)}.gl-wait .gl-dot{background:var(--amber)}.gl-some .gl-dot{background:var(--indigo)}.gl-ref .gl-dot{background:var(--ink-sub)}
+.gl-name{font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:3px}
+.gl-desc{font-size:12px;color:var(--ink-muted);line-height:1.58}
+
+/* FISHBONE */
+.fishbone-wrap{background:var(--bg-cool);border:1px solid var(--line);border-radius:var(--rl);padding:32px;margin:24px 0}
+.fb-title{font-size:16px;font-weight:700;color:var(--ink);text-align:center;margin-bottom:18px}
+.fb-svg{display:block;width:100%;max-width:800px;height:auto;margin:0 auto 24px}
+.fb-cats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fb-cat{background:var(--bg);border:1px solid var(--line);border-radius:var(--rm);padding:14px;cursor:pointer;transition:all .20s;border-top:3px solid transparent}
+.fb-cat:hover,.fb-cat.fb-open{box-shadow:var(--sh);transform:translateY(-2px)}
+.fbc-lbl{font-family:'JetBrains Mono',monospace;font-size:8px;font-weight:600;letter-spacing:.10em;text-transform:uppercase;margin-bottom:5px}
+.fbc-ttl{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.fbc-causes{font-size:11.5px;color:var(--ink-muted);line-height:1.55}
+.fb-panel{display:none;background:var(--bg);border:1px solid var(--line);border-radius:var(--rm);padding:18px 22px;grid-column:1/-1;animation:fs .22s ease}
+.fb-panel.fbp-open{display:block}
+.fbp-hd{font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-sub);margin-bottom:9px}
+.fbp-body{font-size:13.5px;color:var(--ink-soft);line-height:1.72;margin-bottom:13px;max-width:none}
+.fbp-action{display:flex;align-items:flex-start;gap:12px;background:var(--teal-lt);border-radius:var(--rm);padding:12px 16px}
+.fbp-al{font-family:'JetBrains Mono',monospace;font-size:8px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:var(--teal);white-space:nowrap;margin-top:2px;flex-shrink:0}
+.fbp-at{font-size:12.5px;color:var(--ink-soft);line-height:1.62;max-width:none}
+
+@media(max-width:960px){
+  .meth-intro{grid-template-columns:1fr}
+  .frog-contrast{grid-template-columns:1fr}
+  .fc-arrow{display:none}
+  .gtd-flow{flex-direction:column}
+  .gtd-arrow{display:none}
+  .fb-cats{grid-template-columns:1fr 1fr}
+  #methTabs{flex-direction:column}
+  .meth-tab{border-radius:var(--rm);border-bottom:1px solid var(--line)}
+  .meth-panel{border-radius:var(--rl)}
+}
+@media(max-width:480px){
+  .fb-cats{grid-template-columns:1fr}
+  .meth-panel{padding:20px 14px}
+}
+</style>
+
+<!-- S6 -->
+<section id="s6">
+  <div class="sec-hd">
+    <div class="sec-kicker">06 — Technological Resources</div>
+    <h1 class="sec-title">AI &amp; the<br><em>Competitive Edge</em></h1>
+    <p class="sec-intro">A strategic framework for deploying AI and digital tools — not as a software catalogue, but as a genuine competitive advantage model.</p>
+  </div>
+  <div class="callout c-teal"><div class="cl-lbl">Strategic Principle</div><p class="cl-txt">AI does not replace productivity. It amplifies it. A strategic executive combined with AI consistently outperforms either one alone — and the gap is widening rapidly.</p></div>
+  <h2>The AI Leverage Model</h2>
+  <div class="ai-lev">
+    <div class="al-col al-1"><div class="al-kicker">Level 01</div><div class="al-ttl">Eliminate</div><p class="al-body">Automate repetitive, low-value cognitive work. If a task follows a predictable pattern, AI can do it — or at least initiate it.</p><ul class="al-list"><li>Auto-summarising meeting transcripts</li><li>Drafting routine communications</li><li>Scheduling and calendar optimisation</li><li>Data consolidation and reporting</li></ul></div>
+    <div class="al-col al-2"><div class="al-kicker">Level 02</div><div class="al-ttl">Accelerate</div><p class="al-body">Complete complex cognitive tasks significantly faster — without sacrificing depth. AI as a thinking partner operating at your speed.</p><ul class="al-list"><li>Research synthesis and competitive analysis</li><li>Scenario modelling and stress-testing</li><li>Document review and pattern extraction</li><li>Rapid ideation and structured brainstorming</li></ul></div>
+    <div class="al-col al-3"><div class="al-kicker">Level 03</div><div class="al-ttl">Elevate</div><p class="al-body">Improve the actual quality of thinking — sharper framing, better decision support, richer synthesis. AI challenging and strengthening judgment.</p><ul class="al-list"><li>Devil's advocate analysis on decisions</li><li>Multi-perspective framing of problems</li><li>Pre-mortem analysis of key initiatives</li><li>Executive communication calibration</li></ul></div>
+  </div>
+  <h2>AI Tool Capability Map</h2>
+  <p>Based on research from Perplexity, Anthropic, Google (2025). The key is not which one answers best, but <strong>what type of work each one does best</strong>.</p>
+  <div class="tbl-wrap">
+    <table class="ai-tbl">
+      <thead><tr><th>Tool</th><th>Core Strength</th><th>Versatility</th><th>Research</th><th>Writing</th><th>Long Docs</th><th>Suite Integ.</th><th>Agent/Auto.</th></tr></thead>
+      <tbody>
+        <tr><td>ChatGPT<div class="tbadge b-top">All-rounder</div></td><td>General versatility</td><td class="sc-cell"><span class="sc-num s5">5/5</span><div class="sc-bar" style="background:var(--teal);width:100%"></div></td><td class="sc-cell"><span class="sc-num s4">4/5</span><div class="sc-bar" style="background:var(--indigo);width:80%"></div></td><td class="sc-cell"><span class="sc-num s5">5/5</span><div class="sc-bar" style="background:var(--teal);width:100%"></div></td><td class="sc-cell"><span class="sc-num s4">4/5</span><div class="sc-bar" style="background:var(--indigo);width:80%"></div></td><td class="sc-cell"><span class="sc-num s4">4/5</span><div class="sc-bar" style="background:var(--indigo);width:80%"></div></td><td class="sc-cell"><span class="sc-num s4">4/5</span><div class="sc-bar" style="background:var(--indigo);width:80%"></div></td></tr>
+        <tr><td>Claude<div class="tbadge b-lng">Long Analysis</div></td><td>Reasoning &amp; long text</td><td class="sc-cell"><span class="sc-num s4">4/5</span><div class="sc-bar" style="background:var(--indigo);width:80%"></div></td><td class="sc-cell"><span class="sc-num s4">4/5</span><div class="sc-bar" style="background:var(--indigo);width:80%"></div></td><td class="sc-cell"><span class="sc-num s5">5/5</span><div class="sc-bar" style="background:var(--teal);width:100%"></div></td><td class="sc-cell"><span class="sc-num s5">5/5</span><div class="sc-bar" style="background:var(--teal);width:100%"></div></td><td class="sc-cell"><span class="sc-num s3">3/5</span><div class="sc-bar" style="background:var(--amber);width:60%"></div></td><td class="sc-cell"><span class="sc-num s3">3/5</span><div class="sc-bar" style="background:var(--amber);width:60%"></div></td></tr>
+        <tr><td>Gemini<div class="tbadge b-ggl">Google Workspace</div></td><td>Google integration + multimodal</td><td class="sc-cell"><span class="sc-num s4">4/5</span><div class="sc-bar" style="background:var(--indigo);width:80%"></div></td><td class="sc-cell"><span class="sc-num s4">4/5</span><div class="sc-bar" style="background:var(--indigo);width:80%"></div></td><td class="sc-cell"><span class="sc-num s4">4/5</span><div class="sc-bar" style="background:var(--indigo);width:80%"></div></td><td class="sc-cell"><span class="sc-num s4">4/5</span><div class="sc-bar" style="background:var(--indigo);width:80%"></div></td><td class="sc-cell"><span class="sc-num s5">5/5</span><div class="sc-bar" style="background:var(--teal);width:100%"></div></td><td class="sc-cell"><span class="sc-num s4">4/5</span><div class="sc-bar" style="background:var(--indigo);width:80%"></div></td></tr>
+        <tr><td>Perplexity<div class="tbadge b-res">Research</div></td><td>Search with verifiable sources</td><td class="sc-cell"><span class="sc-num s3">3/5</span><div class="sc-bar" style="background:var(--amber);width:60%"></div></td><td class="sc-cell"><span class="sc-num s5">5/5</span><div class="sc-bar" style="background:var(--teal);width:100%"></div></td><td class="sc-cell"><span class="sc-num s3">3/5</span><div class="sc-bar" style="background:var(--amber);width:60%"></div></td><td class="sc-cell"><span class="sc-num s3">3/5</span><div class="sc-bar" style="background:var(--amber);width:60%"></div></td><td class="sc-cell"><span class="sc-num s3">3/5</span><div class="sc-bar" style="background:var(--amber);width:60%"></div></td><td class="sc-cell"><span class="sc-num s2">2/5</span><div class="sc-bar" style="background:var(--coral);width:40%"></div></td></tr>
+        <tr><td>NotebookLM<div class="tbadge b-doc">Your Docs</div></td><td>Work on your own sources</td><td class="sc-cell"><span class="sc-num s2">2/5</span><div class="sc-bar" style="background:var(--coral);width:40%"></div></td><td class="sc-cell"><span class="sc-num s3">3/5</span><div class="sc-bar" style="background:var(--amber);width:60%"></div></td><td class="sc-cell"><span class="sc-num s3">3/5</span><div class="sc-bar" style="background:var(--amber);width:60%"></div></td><td class="sc-cell"><span class="sc-num s4">4/5</span><div class="sc-bar" style="background:var(--indigo);width:80%"></div></td><td class="sc-cell"><span class="sc-num s2">2/5</span><div class="sc-bar" style="background:var(--coral);width:40%"></div></td><td class="sc-cell"><span class="sc-num s2">2/5</span><div class="sc-bar" style="background:var(--coral);width:40%"></div></td></tr>
+        <tr><td>Manus<div class="tbadge b-agt">AI Agent</div></td><td>Autonomous multi-step execution</td><td class="sc-cell"><span class="sc-num s3">3/5</span><div class="sc-bar" style="background:var(--amber);width:60%"></div></td><td class="sc-cell"><span class="sc-num s3">3/5</span><div class="sc-bar" style="background:var(--amber);width:60%"></div></td><td class="sc-cell"><span class="sc-num s3">3/5</span><div class="sc-bar" style="background:var(--amber);width:60%"></div></td><td class="sc-cell"><span class="sc-num s3">3/5</span><div class="sc-bar" style="background:var(--amber);width:60%"></div></td><td class="sc-cell"><span class="sc-num s2">2/5</span><div class="sc-bar" style="background:var(--coral);width:40%"></div></td><td class="sc-cell"><span class="sc-num s5">5/5</span><div class="sc-bar" style="background:var(--teal);width:100%"></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>Decision Matrix by Use Case</h2>
+  <div class="dm">
+    <div class="dm-row dm-hdr"><div class="dm-cell">Use Case</div><div class="dm-cell">Best Option</div><div class="dm-cell">Second Option</div><div class="dm-cell">Why</div></div>
+    <div class="dm-row"><div class="dm-cell">Research with verifiable sources</div><div class="dm-cell dm-best">Perplexity</div><div class="dm-cell dm-sec">Gemini</div><div class="dm-cell dm-why">Perplexity cites and synthesises web information; Gemini's advantage lies in the Google ecosystem.</div></div>
+    <div class="dm-row"><div class="dm-cell">General writing, brainstorming and daily assistance</div><div class="dm-cell dm-best">ChatGPT</div><div class="dm-cell dm-sec">Claude</div><div class="dm-cell dm-why">ChatGPT is the most versatile; Claude excels when text requires greater care and depth.</div></div>
+    <div class="dm-row"><div class="dm-cell">Analysis of long documents</div><div class="dm-cell dm-best">Claude</div><div class="dm-cell dm-sec">NotebookLM</div><div class="dm-cell dm-why">Claude performs very well with long context; NotebookLM is excellent if they are your own documents.</div></div>
+    <div class="dm-row"><div class="dm-cell">Working with Gmail, Docs, Drive and Meet</div><div class="dm-cell dm-best">Gemini</div><div class="dm-cell dm-sec">ChatGPT</div><div class="dm-cell dm-why">Gemini has the most natural integration with Google Workspace.</div></div>
+    <div class="dm-row"><div class="dm-cell">Study and work on your own materials</div><div class="dm-cell dm-best">NotebookLM</div><div class="dm-cell dm-sec">Claude</div><div class="dm-cell dm-why">NotebookLM is designed for your sources, with very useful summaries and organisation.</div></div>
+    <div class="dm-row"><div class="dm-cell">Strategic analysis and executive synthesis</div><div class="dm-cell dm-best">Claude</div><div class="dm-cell dm-sec">ChatGPT</div><div class="dm-cell dm-why">Claude is very strong at structuring long reasoning and dense executive documents.</div></div>
+    <div class="dm-row"><div class="dm-cell">Complex multi-step agent-type tasks</div><div class="dm-cell dm-best">Manus</div><div class="dm-cell dm-sec">ChatGPT</div><div class="dm-cell dm-why">Manus executes tasks more autonomously; ChatGPT is the more stable general-purpose alternative.</div></div>
+    <div class="dm-row"><div class="dm-cell">Quick fact-checking and current affairs</div><div class="dm-cell dm-best">Perplexity</div><div class="dm-cell dm-sec">Gemini</div><div class="dm-cell dm-why">Perplexity wins on traceability and response style with visible, cited sources.</div></div>
+  </div>
+  <h2>Simple Selection Rules</h2>
+  <div class="g3">
+    <div class="callout c-indigo" style="margin:0"><div class="cl-lbl">One tool only</div><p class="cl-txt" style="font-size:14px"><strong>ChatGPT</strong></p><p class="cl-sub">Most versatile for general daily use.</p></div>
+    <div class="callout c-coral" style="margin:0"><div class="cl-lbl">For research</div><p class="cl-txt" style="font-size:14px"><strong>Perplexity</strong></p><p class="cl-sub">Verifiable citations and synthesis of web information.</p></div>
+    <div class="callout c-teal" style="margin:0"><div class="cl-lbl">For long documents</div><p class="cl-txt" style="font-size:14px"><strong>Claude</strong></p><p class="cl-sub">Structured reasoning and deep analysis.</p></div>
+  </div>
+  <div class="g3" style="margin-top:10px">
+    <div class="callout c-sage" style="margin:0"><div class="cl-lbl">For Google Workspace</div><p class="cl-txt" style="font-size:14px"><strong>Gemini</strong></p><p class="cl-sub">Native integration in Gmail, Docs, Drive and Meet.</p></div>
+    <div class="callout c-amber" style="margin:0"><div class="cl-lbl">For your documents</div><p class="cl-txt" style="font-size:14px"><strong>NotebookLM</strong></p><p class="cl-sub">Works on your own sources and organises them.</p></div>
+    <div class="callout c-violet" style="margin:0"><div class="cl-lbl">For automation</div><p class="cl-txt" style="font-size:14px"><strong>Manus</strong></p><p class="cl-sub">Autonomous execution of complex multi-step tasks.</p></div>
+  </div>
+  <div class="callout c-amber" style="margin-top:20px"><div class="cl-lbl">Recommended Combination for Executives</div><p class="cl-txt">ChatGPT as your daily base · Perplexity for research · Gemini if you operate in Google Workspace · Claude for demanding analysis and documents · NotebookLM for internal knowledge · Manus to explore advanced automated workflows.</p><p class="cl-sub">Implementation rule: Master one tool for 30 days before adding the next. Tool proliferation creates its own cognitive overhead.</p></div>
+  <h2>Digital Productivity Tools</h2>
+  <div class="tools-cat-hd"><span class="tc-num">01</span><span class="tc-name">Intelligent Planning</span></div>
+  <div class="tool-cards">
+    <div class="tc"><div class="tc-top"><div class="tc-logo" style="font-size:9.5px;font-weight:700">Mo</div><div class="tc-name2">Motion</div></div><p class="tc-tag">AI that automatically schedules your tasks around meetings in real time.</p><button class="tc-toggle" onclick="toggleTool(this)"><span>Details</span><span class="tc-arrow">⌄</span></button><div class="tc-detail"><div class="tc-mr tcm-b"><span class="tc-ml">Benefit</span><p class="tc-mt">Eliminates manual time-blocking — the AI constantly reschedules as priorities shift.</p></div><div class="tc-mr tcm-u"><span class="tc-ml">Best for</span><p class="tc-mt">Executives with high task volume and a frequently changing calendar.</p></div></div></div>
+    <div class="tc"><div class="tc-top"><div class="tc-logo" style="font-size:9.5px;font-weight:700">Re</div><div class="tc-name2">Reclaim AI</div></div><p class="tc-tag">Smart scheduling assistant that automatically protects time for tasks, habits and focus blocks.</p><button class="tc-toggle" onclick="toggleTool(this)"><span>Details</span><span class="tc-arrow">⌄</span></button><div class="tc-detail"><div class="tc-mr tcm-b"><span class="tc-ml">Benefit</span><p class="tc-mt">Defends your deep work time automatically — even when meetings multiply.</p></div><div class="tc-mr tcm-u"><span class="tc-ml">Best for</span><p class="tc-mt">Professionals who struggle to protect focus time from meeting creep.</p></div></div></div>
+    <div class="tc"><div class="tc-top"><div class="tc-logo" style="font-size:9.5px;font-weight:700">Su</div><div class="tc-name2">Sunsama</div></div><p class="tc-tag">Daily planning ritual tool that integrates tasks and calendar into one intentional workflow.</p><button class="tc-toggle" onclick="toggleTool(this)"><span>Details</span><span class="tc-arrow">⌄</span></button><div class="tc-detail"><div class="tc-mr tcm-b"><span class="tc-ml">Benefit</span><p class="tc-mt">Builds a structured daily planning habit — the foundation of proactive productivity.</p></div><div class="tc-mr tcm-u"><span class="tc-ml">Best for</span><p class="tc-mt">Executives wanting a deliberate daily planning ritual over reactive task management.</p></div></div></div>
+  </div>
+  <div class="tools-cat-hd"><span class="tc-num">02</span><span class="tc-name">Focus &amp; Deep Work Protection</span></div>
+  <div class="tool-cards">
+    <div class="tc"><div class="tc-top"><div class="tc-logo" style="font-size:9.5px;font-weight:700">RT</div><div class="tc-name2">RescueTime</div></div><p class="tc-tag">Automatic time tracking and productivity measurement running silently in the background.</p><button class="tc-toggle" onclick="toggleTool(this)"><span>Details</span><span class="tc-arrow">⌄</span></button><div class="tc-detail"><div class="tc-mr tcm-b"><span class="tc-ml">Benefit</span><p class="tc-mt">Provides objective data on how time is actually spent — the starting point for any change.</p></div><div class="tc-mr tcm-u"><span class="tc-ml">Best for</span><p class="tc-mt">Anyone wanting to audit real time usage before designing a new system.</p></div></div></div>
+    <div class="tc"><div class="tc-top"><div class="tc-logo" style="font-size:9.5px;font-weight:700">Fr</div><div class="tc-name2">Freedom</div></div><p class="tc-tag">Website and app blocker that enforces focus sessions across all your devices simultaneously.</p><button class="tc-toggle" onclick="toggleTool(this)"><span>Details</span><span class="tc-arrow">⌄</span></button><div class="tc-detail"><div class="tc-mr tcm-b"><span class="tc-ml">Benefit</span><p class="tc-mt">Removes the willpower equation — makes distractions physically unavailable during focus time.</p></div><div class="tc-mr tcm-u"><span class="tc-ml">Best for</span><p class="tc-mt">Professionals who need hard environmental constraints to protect deep work.</p></div></div></div>
+    <div class="tc"><div class="tc-top"><div class="tc-logo" style="font-size:9.5px;font-weight:700">Bf</div><div class="tc-name2">Brain.fm</div></div><p class="tc-tag">AI-generated functional music scientifically designed to enhance focus, relaxation or sleep.</p><button class="tc-toggle" onclick="toggleTool(this)"><span>Details</span><span class="tc-arrow">⌄</span></button><div class="tc-detail"><div class="tc-mr tcm-b"><span class="tc-ml">Benefit</span><p class="tc-mt">Creates a consistent auditory environment that signals the brain to enter deep focus mode.</p></div><div class="tc-mr tcm-u"><span class="tc-ml">Best for</span><p class="tc-mt">Executives in open offices or noisy environments needing structured focus audio.</p></div></div></div>
+  </div>
+</section>
+
+<!-- S7 -->
+<section id="s7" class="bg-cool">
+  <div class="sec-hd">
+    <div class="sec-kicker">07 — Application</div>
+    <h1 class="sec-title">From Insight<br><em>to Action</em></h1>
+    <p class="sec-intro">Knowledge without application is simply information with a shelf life. This section is the bridge between understanding and sustained behavioural change.</p>
+  </div>
+  <h2>Strategic Reflection Questions</h2>
+  <div class="refl-grid">
+    <div class="ri"><div class="ri-head"><span class="ri-num">1</span><span class="ri-q">Where do I lose the most time and energy each day — and why?</span></div><textarea class="ri-ans" placeholder="Be specific and honest..."></textarea></div>
+    <div class="ri"><div class="ri-head"><span class="ri-num">2</span><span class="ri-q">Which emotions most frequently undermine my productivity?</span></div><textarea class="ri-ans" placeholder="Procrastination? Anxiety? Overcommitment? When does it happen?"></textarea></div>
+    <div class="ri"><div class="ri-head"><span class="ri-num">3</span><span class="ri-q">What am I avoiding — and what is the real cost of continuing to avoid it?</span></div><textarea class="ri-ans" placeholder="Procrastination always has a cost. Name it and quantify it..."></textarea></div>
+    <div class="ri"><div class="ri-head"><span class="ri-num">4</span><span class="ri-q">What is my highest-impact activity that I consistently under-prioritise?</span></div><textarea class="ri-ans" placeholder="If Eisenhower's Q2 is key, what is your personal Q2?"></textarea></div>
+    <div class="ri"><div class="ri-head"><span class="ri-num">5</span><span class="ri-q">Which AI tool or practice from this programme could have the greatest impact on my situation?</span></div><textarea class="ri-ans" placeholder="Mindfulness, Eisenhower, delegation, an AI tool? Why that one?"></textarea></div>
+  </div>
+</section>
+
+<!-- S8 -->
+<section id="s8" class="bg-warm">
+  <div class="sec-hd">
+    <div class="sec-kicker">08 — Action Plan</div>
+    <h1 class="sec-title">Your Personal<br>Commitment</h1>
+    <p class="sec-intro">The most important output of any leadership programme is not what you learned. It is what you do differently starting tomorrow.</p>
+  </div>
+  <h2>Stop · Start · Continue</h2>
+  <div class="act-tabs" id="actTabs">
+    <div class="act-tab at-stop at-act" data-panel="stop" onclick="switchTab(this)"><div class="at-lbl">Behaviour to stop</div><div class="at-hd">Stop</div></div>
+    <div class="act-tab at-start" data-panel="start" onclick="switchTab(this)"><div class="at-lbl">Behaviour to start</div><div class="at-hd">Start</div></div>
+    <div class="act-tab at-cont" data-panel="cont" onclick="switchTab(this)"><div class="at-lbl">Behaviour to keep</div><div class="at-hd">Keep</div></div>
+  </div>
+  <div class="act-panels">
+    <div class="act-panel ap-act" id="panel-stop"><p class="ap-intro">"The first step in productivity is subtraction."</p><div class="ap-lbl">What will I stop doing?</div><textarea class="act-ta" placeholder="Be specific: not 'check email less' but 'stop checking email before 10:00 AM and after 7:00 PM'..."></textarea><div class="act-prompts"><div class="act-prompt"><span class="ap-dot"></span><span>What activity creates the illusion of productivity without generating real impact?</span></div><div class="act-prompt"><span class="ap-dot"></span><span>What am I doing out of habit or social pressure, not strategic intent?</span></div></div></div>
+    <div class="act-panel" id="panel-start"><p class="ap-intro">"New behaviour requires new structure — not just new intention."</p><div class="ap-lbl">What will I start doing?</div><textarea class="act-ta" placeholder="Which new practice, system or tool will I begin? When exactly? How often?"></textarea><div class="act-prompts"><div class="act-prompt"><span class="ap-dot"></span><span>What is the one practice that would have the greatest impact on my productivity in 90 days?</span></div><div class="act-prompt"><span class="ap-dot"></span><span>What is the smallest possible version of this change I could start tomorrow?</span></div></div></div>
+    <div class="act-panel" id="panel-cont"><p class="ap-intro">"High performance is not only about change — it is about recognising what already works."</p><div class="ap-lbl">What is already working that I will protect?</div><textarea class="act-ta" placeholder="What current habit or practice already creates real value in my professional life?"></textarea><div class="act-prompts"><div class="act-prompt"><span class="ap-dot"></span><span>What do I do well that I might undervalue because it comes naturally?</span></div><div class="act-prompt"><span class="ap-dot"></span><span>What should I protect from being crowded out by new priorities?</span></div></div></div>
+  </div>
+  <h2 style="margin-top:44px">30-Day Implementation Plan</h2>
+  <div class="wk-plan">
+    <div class="wk-card wk1"><div class="wk-hd">Week 01</div><div class="wk-body"><div class="wk-focus">Attention &amp; Focus</div><p class="wk-act">Daily 2-min reset · 90-min blocks · Notification audit</p><div class="wk-met">Deep work hours per day</div></div></div>
+    <div class="wk-card wk2"><div class="wk-hd">Week 02</div><div class="wk-body"><div class="wk-focus">Priority Clarity</div><p class="wk-act">Eisenhower audit · Weekly planning ritual · Delegate 3 Q3 tasks</p><div class="wk-met">% time in Q1 + Q2</div></div></div>
+    <div class="wk-card wk3"><div class="wk-hd">Week 03</div><div class="wk-body"><div class="wk-focus">AI Tool</div><p class="wk-act">Deploy 1 AI tool · Integrate into daily workflow · Measure friction reduced</p><div class="wk-met">Time saved or friction eliminated</div></div></div>
+    <div class="wk-card wk4"><div class="wk-hd">Week 04</div><div class="wk-body"><div class="wk-focus">Review &amp; Iterate</div><p class="wk-act">Full reflection across all 3 dimensions · Adjust · Plan next 30 days</p><div class="wk-met">Energy and output rating (1–10)</div></div></div>
+  </div>
+  <div class="finale">
+    <div class="fin-kicker">A Final Word</div>
+    <div class="fin-inner">
+      <div class="fin-q">"Productivity is not ultimately about tools, systems or time. It is about the <strong>standard you set</strong> for your attention, your decisions, and your execution."</div>
+      <div><div class="fin-rule"></div><p class="fin-body">Every day, without exception, you choose what receives your most valuable resource — your focused presence. That choice, made consistently, is what separates average from exceptional.</p><div class="fin-coda">The next step belongs entirely to you.</div></div>
+    </div>
+    <div class="fin-foot"><span class="fin-imp">Prof. Carlos Pallero · Executive Education · 2025 · Confidential</span><div class="fin-block"></div></div>
+  </div>
+</section>
+
+<!-- S9 QUIZ -->
+<section id="s9" class="quiz-sec" style="padding:72px 56px">
+  <div class="sec-hd">
+    <div class="sec-kicker light-kicker"><span style="background:rgba(184,147,90,.12);padding:3px 12px;border-radius:20px;border:1px solid rgba(184,147,90,.25)">★ Personalised Diagnostic</span></div>
+    <h1 class="sec-title light-title">What Is Your<br><em>AI Productivity Profile?</em></h1>
+    <p class="sec-intro light-intro">15 questions · ~6 minutes · Your profile, scores across 3 dimensions, top AI tools &amp; a 30-day action plan.</p>
+  </div>
+
+  <div id="qContainer">
+    <div class="quiz-intro">
+      <div class="quiz-intro-ttl">How this questionnaire works</div>
+      <p class="quiz-intro-body">Answer honestly — there are no right or wrong answers. The system analyses your responses to generate a personalised diagnostic including your productivity profile, your level across the three framework dimensions, and the most suitable AI tools for your real situation.</p>
+      <div class="quiz-meta">
+        <div class="qm-item"><div class="qm-dot"></div><span>15 mixed questions</span></div>
+        <div class="qm-item"><div class="qm-dot"></div><span>Multiple choice + sliders</span></div>
+        <div class="qm-item"><div class="qm-dot"></div><span>Instant result</span></div>
+        <div class="qm-item"><div class="qm-dot"></div><span>No personal data</span></div>
+      </div>
+    </div>
+    <div class="qpbar-track"><div class="qpbar-fill" id="qbar" style="width:0%"></div></div>
+    <div class="qp-lbl" id="qplbl">Question 1 of 15</div>
+
+    <!-- Q1 -->
+    <div class="quiz-q active" id="q1"><div class="qq-hdr"><span class="qq-num">01/15</span><span class="qq-cat">Attention Management</span></div><div class="qq-txt">When you begin your working day, what is your habitual behaviour?</div><div class="qq-sub">Think about what you actually do, not what you would like to do.</div><div class="quiz-opts">
+      <div class="qopt" onclick="selOpt(this,1,4)"><div class="qind"></div><div><div class="qopt-txt">I check email and messages before doing anything else</div><span class="qopt-sub">The first hour is already driven by what others need from me</span></div></div>
+      <div class="qopt" onclick="selOpt(this,1,2)"><div class="qind"></div><div><div class="qopt-txt">I do a quick agenda review and then go to messages</div><span class="qopt-sub">Some intention, but reactivity arrives quickly</span></div></div>
+      <div class="qopt" onclick="selOpt(this,1,0)"><div class="qind"></div><div><div class="qopt-txt">I have a fixed ritual: I review my 3 daily priorities and start with deep work</div><span class="qopt-sub">The first hour is mine and for what matters most</span></div></div>
+      <div class="qopt" onclick="selOpt(this,1,3)"><div class="qind"></div><div><div class="qopt-txt">It depends a lot on the day — I have no consistent pattern</div><span class="qopt-sub">Variability is my norm</span></div></div>
+    </div></div>
+
+    <!-- Q2 -->
+    <div class="quiz-q" id="q2"><div class="qq-hdr"><span class="qq-num">02/15</span><span class="qq-cat">Energy and Recovery</span></div><div class="qq-txt">Rate how actively you currently protect each energy resource</div><div class="qq-sub">Move the slider according to your current reality (1 = never, 5 = always).</div><div class="sl-wrap">
+      <div class="msl-item"><div class="msl-lbl">Quality sleep (consistent 7–8h)</div><div class="sl-row"><span class="sl-mn">Never</span><input type="range" min="1" max="5" value="3" id="sl2a" oninput="updSl(this)"><div class="sl-bubble" id="sv2a">3</div><span class="sl-mx">Always</span></div></div>
+      <div class="msl-item"><div class="msl-lbl">Regular physical movement</div><div class="sl-row"><span class="sl-mn">Never</span><input type="range" min="1" max="5" value="3" id="sl2b" oninput="updSl(this)"><div class="sl-bubble" id="sv2b">3</div><span class="sl-mx">Always</span></div></div>
+      <div class="msl-item"><div class="msl-lbl">Active breaks during the working day</div><div class="sl-row"><span class="sl-mn">Never</span><input type="range" min="1" max="5" value="3" id="sl2c" oninput="updSl(this)"><div class="sl-bubble" id="sv2c">3</div><span class="sl-mx">Always</span></div></div>
+    </div></div>
+
+    <!-- Q3 -->
+    <div class="quiz-q" id="q3"><div class="qq-hdr"><span class="qq-num">03/15</span><span class="qq-cat">Emotional Intelligence</span></div><div class="qq-txt">When something frustrates or stresses you at work, what is your habitual pattern?</div><div class="quiz-opts">
+      <div class="qopt" onclick="selOpt(this,3,4)"><div class="qind"></div><div><div class="qopt-txt">I react in the moment — sometimes I say or do something I later regret</div><span class="qopt-sub">The impulse arrives before the reflection</span></div></div>
+      <div class="qopt" onclick="selOpt(this,3,2)"><div class="qind"></div><div><div class="qopt-txt">I try to contain myself, although stress still affects my performance that day</div><span class="qopt-sub">I control the expression, but not the internal impact</span></div></div>
+      <div class="qopt" onclick="selOpt(this,3,0)"><div class="qind"></div><div><div class="qopt-txt">I recognise the emotional state, take distance, and deliberately choose how to respond</div><span class="qopt-sub">The space between stimulus and response is my tool</span></div></div>
+      <div class="qopt" onclick="selOpt(this,3,3)"><div class="qind"></div><div><div class="qopt-txt">I ignore the emotion and keep working — I don't have time for that</div><span class="qopt-sub">Suppression is my default strategy</span></div></div>
+    </div></div>
+
+    <!-- Q4 -->
+    <div class="quiz-q" id="q4"><div class="qq-hdr"><span class="qq-num">04/15</span><span class="qq-cat">Mindfulness and Presence</span></div><div class="qq-txt">How often are you aware that your mind is elsewhere while you work?</div><div class="qq-sub">1 = I never notice / 5 = I notice constantly and can redirect</div><div class="sl-wrap">
+      <div class="sl-row"><span class="sl-mn" style="min-width:64px">Never<br>notice</span><input type="range" min="1" max="5" value="3" id="sl4" oninput="updSl(this)"><div class="sl-bubble" id="sv4">3</div><span class="sl-mx" style="min-width:64px">Notice &amp;<br>redirect</span></div>
+      <div class="sl-extr"><span class="sl-ext">Permanent autopilot</span><span class="sl-ext">High metacognition</span></div>
+    </div></div>
+
+    <!-- Q5 -->
+    <div class="quiz-q" id="q5"><div class="qq-hdr"><span class="qq-num">05/15</span><span class="qq-cat">Planning</span></div><div class="qq-txt">How would you describe your current weekly planning system?</div><div class="quiz-opts">
+      <div class="qopt" onclick="selOpt(this,5,4)"><div class="qind"></div><div><div class="qopt-txt">I have no system — I respond to whatever comes in</div><span class="qopt-sub">The agenda fills itself; I don't design it</span></div></div>
+      <div class="qopt" onclick="selOpt(this,5,3)"><div class="qind"></div><div><div class="qopt-txt">I have task lists but rarely set clear priorities between them</div><span class="qopt-sub">Lots of capture, little hierarchy</span></div></div>
+      <div class="qopt" onclick="selOpt(this,5,1)"><div class="qind"></div><div><div class="qopt-txt">I plan the week on Mondays and review priorities with some regularity</div><span class="qopt-sub">Structure, though not always consistent</span></div></div>
+      <div class="qopt" onclick="selOpt(this,5,0)"><div class="qind"></div><div><div class="qopt-txt">I have a fixed weekly ritual with my 3 key outcomes and protected time blocks</div><span class="qopt-sub">Proactive design of the week before urgency takes control</span></div></div>
+    </div></div>
+
+    <!-- Q6 -->
+    <div class="quiz-q" id="q6"><div class="qq-hdr"><span class="qq-num">06/15</span><span class="qq-cat">Prioritisation</span></div><div class="qq-txt">Estimate what percentage of your work time goes to each Eisenhower quadrant</div><div class="qq-sub">Values don't need to add up to 100%. Move each slider according to your honest estimate.</div><div class="sl-wrap">
+      <div class="msl-item"><div class="msl-lbl">Q1 — Urgent &amp; Important (crises, deadlines)</div><div class="sl-row"><span class="sl-mn">0%</span><input type="range" min="0" max="80" value="30" id="sl6a" oninput="updSl(this)"><div class="sl-bubble" id="sv6a" style="font-size:11px;min-width:40px;width:40px;border-radius:12px">30%</div><span class="sl-mx">80%</span></div></div>
+      <div class="msl-item"><div class="msl-lbl">Q2 — Important, Not Urgent (strategy, development)</div><div class="sl-row"><span class="sl-mn">0%</span><input type="range" min="0" max="80" value="20" id="sl6b" oninput="updSl(this)"><div class="sl-bubble" id="sv6b" style="font-size:11px;min-width:40px;width:40px;border-radius:12px">20%</div><span class="sl-mx">80%</span></div></div>
+      <div class="msl-item"><div class="msl-lbl">Q3 — Urgent, Not Important (interruptions)</div><div class="sl-row"><span class="sl-mn">0%</span><input type="range" min="0" max="80" value="35" id="sl6c" oninput="updSl(this)"><div class="sl-bubble" id="sv6c" style="font-size:11px;min-width:40px;width:40px;border-radius:12px">35%</div><span class="sl-mx">80%</span></div></div>
+    </div></div>
+
+    <!-- Q7 -->
+    <div class="quiz-q" id="q7"><div class="qq-hdr"><span class="qq-num">07/15</span><span class="qq-cat">Delegation</span></div><div class="qq-txt">How would you describe your relationship with delegation?</div><div class="quiz-opts">
+      <div class="qopt" onclick="selOpt(this,7,4)"><div class="qind"></div><div><div class="qopt-txt">I do most things myself — it's faster and safer than explaining</div><span class="qopt-sub">Real delegation is hard for me</span></div></div>
+      <div class="qopt" onclick="selOpt(this,7,3)"><div class="qind"></div><div><div class="qopt-txt">I delegate, but tend to hover to make sure it's done correctly</div><span class="qopt-sub">Delegation with built-in micromanagement</span></div></div>
+      <div class="qopt" onclick="selOpt(this,7,1)"><div class="qind"></div><div><div class="qopt-txt">I delegate clearly, though sometimes struggle to let go of control until the end</div><span class="qopt-sub">Good direction, with room to improve on trust</span></div></div>
+      <div class="qopt" onclick="selOpt(this,7,0)"><div class="qind"></div><div><div class="qopt-txt">I delegate completely and trust the process — my role is context clarity, not supervision</div><span class="qopt-sub">Real delegation: context yes, micromanagement no</span></div></div>
+    </div></div>
+
+    <!-- Q8 -->
+    <div class="quiz-q" id="q8"><div class="qq-hdr"><span class="qq-num">08/15</span><span class="qq-cat">Deep Work</span></div><div class="qq-txt">How many uninterrupted deep work blocks (90+ min) do you manage in a typical week?</div><div class="qq-sub">A real block: no phone, no email, no meetings — just you and your highest-impact work.</div><div class="sl-wrap">
+      <div class="sl-row"><span class="sl-mn" style="min-width:56px">0<br>blocks</span><input type="range" min="0" max="10" value="2" id="sl8" oninput="updSl(this)"><div class="sl-bubble" id="sv8">2</div><span class="sl-mx" style="min-width:56px">10+<br>blocks</span></div>
+      <div class="sl-extr"><span class="sl-ext">Never — always interrupted</span><span class="sl-ext">Deep work as the norm</span></div>
+    </div></div>
+
+    <!-- Q9 -->
+    <div class="quiz-q" id="q9"><div class="qq-hdr"><span class="qq-num">09/15</span><span class="qq-cat">Current AI Use</span></div><div class="qq-txt">How do you currently use generative AI tools in your work?</div><div class="quiz-opts">
+      <div class="qopt" onclick="selOpt(this,9,4)"><div class="qind"></div><div><div class="qopt-txt">I barely use them — I'm not quite sure where to start</div><span class="qopt-sub">Low awareness, minimal or zero use</span></div></div>
+      <div class="qopt" onclick="selOpt(this,9,3)"><div class="qind"></div><div><div class="qopt-txt">I use them occasionally for specific tasks, with no system</div><span class="qopt-sub">Spontaneous use, no strategy</span></div></div>
+      <div class="qopt" onclick="selOpt(this,9,1)"><div class="qind"></div><div><div class="qopt-txt">I use them regularly — 1–2 tools integrated into my workflow</div><span class="qopt-sub">Regular user with some strategy</span></div></div>
+      <div class="qopt" onclick="selOpt(this,9,0)"><div class="qind"></div><div><div class="qopt-txt">I have an AI tool ecosystem configured around my type of work</div><span class="qopt-sub">Advanced user with a deliberate system</span></div></div>
+    </div></div>
+
+    <!-- Q10 -->
+    <div class="quiz-q" id="q10"><div class="qq-hdr"><span class="qq-num">10/15</span><span class="qq-cat">Work Type</span></div><div class="qq-txt">Which of these best describes the core of your daily work?</div><div class="quiz-opts">
+      <div class="qopt" onclick="selOpt(this,10,'research')"><div class="qind"></div><div><div class="qopt-txt">Research, information analysis and data synthesis</div><span class="qopt-sub">Lots of time searching, evaluating and synthesising sources</span></div></div>
+      <div class="qopt" onclick="selOpt(this,10,'writing')"><div class="qind"></div><div><div class="qopt-txt">Writing, communication and content creation</div><span class="qopt-sub">Proposals, reports, strategic emails, presentations</span></div></div>
+      <div class="qopt" onclick="selOpt(this,10,'strategy')"><div class="qind"></div><div><div class="qopt-txt">Strategic analysis and complex decision-making</div><span class="qopt-sub">Scenarios, option evaluation, executive documents</span></div></div>
+      <div class="qopt" onclick="selOpt(this,10,'google')"><div class="qind"></div><div><div class="qopt-txt">Project management, team coordination and operations</div><span class="qopt-sub">Heavy email, meetings, follow-up and coordination in suites</span></div></div>
+    </div></div>
+
+    <!-- Q11 -->
+    <div class="quiz-q" id="q11"><div class="qq-hdr"><span class="qq-num">11/15</span><span class="qq-cat">Digital Management</span></div><div class="qq-txt">Rate your level of control over these aspects of your digital environment</div><div class="qq-sub">1 = no control / 5 = fully under control</div><div class="sl-wrap">
+      <div class="msl-item"><div class="msl-lbl">Notifications (I manage them; they don't manage me)</div><div class="sl-row"><span class="sl-mn">No control</span><input type="range" min="1" max="5" value="3" id="sl11a" oninput="updSl(this)"><div class="sl-bubble" id="sv11a">3</div><span class="sl-mx">Full control</span></div></div>
+      <div class="msl-item"><div class="msl-lbl">Email (I check in scheduled windows, not reactively)</div><div class="sl-row"><span class="sl-mn">No control</span><input type="range" min="1" max="5" value="3" id="sl11b" oninput="updSl(this)"><div class="sl-bubble" id="sv11b">3</div><span class="sl-mx">Full control</span></div></div>
+    </div></div>
+
+    <!-- Q12 -->
+    <div class="quiz-q" id="q12"><div class="qq-hdr"><span class="qq-num">12/15</span><span class="qq-cat">Technology Barriers</span></div><div class="qq-txt">What is your main barrier to using more AI tools in your work?</div><div class="quiz-opts">
+      <div class="qopt" onclick="selOpt(this,12,'notime')"><div class="qind"></div><div><div class="qopt-txt">I don't have time to learn new tools</div><span class="qopt-sub">The learning curve holds me back</span></div></div>
+      <div class="qopt" onclick="selOpt(this,12,'noknow')"><div class="qind"></div><div><div class="qopt-txt">I don't know which tool to use for which task</div><span class="qopt-sub">I lack clarity on when and how to apply them</span></div></div>
+      <div class="qopt" onclick="selOpt(this,12,'notrust')"><div class="qind"></div><div><div class="qopt-txt">I don't fully trust the results — I need to verify everything</div><span class="qopt-sub">Quality and reliability raise doubts for me</span></div></div>
+      <div class="qopt" onclick="selOpt(this,12,'none')"><div class="qind"></div><div><div class="qopt-txt">I see no significant barrier — I already use them fluently</div><span class="qopt-sub">Integrated into my regular workflow</span></div></div>
+    </div></div>
+
+    <!-- Q13 -->
+    <div class="quiz-q" id="q13"><div class="qq-hdr"><span class="qq-num">13/15</span><span class="qq-cat">Global Self-Assessment</span></div><div class="qq-txt">Right now, how satisfied are you with your overall productivity?</div><div class="qq-sub">1 = very dissatisfied, 5 = fully satisfied with how I manage my time and energy</div><div class="sl-wrap">
+      <div class="sl-row"><span class="sl-mn" style="min-width:64px">Very<br>dissatisfied</span><input type="range" min="1" max="5" value="3" id="sl13" oninput="updSl(this)"><div class="sl-bubble" id="sv13">3</div><span class="sl-mx" style="min-width:64px">Very<br>satisfied</span></div>
+      <div class="sl-extr"><span class="sl-ext">I feel I could perform much better</span><span class="sl-ext">I am where I want to be</span></div>
+    </div></div>
+
+    <!-- Q14 -->
+    <div class="quiz-q" id="q14"><div class="qq-hdr"><span class="qq-num">14/15</span><span class="qq-cat">Biggest Lever</span></div><div class="qq-txt">If you could change only ONE thing about how you work, what would you choose?</div><div class="quiz-opts">
+      <div class="qopt" onclick="selOpt(this,14,'focus')"><div class="qind"></div><div><div class="qopt-txt">Having more real focus time without interruptions</div><span class="qopt-sub">Fragmentation is my biggest problem</span></div></div>
+      <div class="qopt" onclick="selOpt(this,14,'priority')"><div class="qind"></div><div><div class="qopt-txt">Having more clarity about what to prioritise each day</div><span class="qopt-sub">I have too much and don't know where to start</span></div></div>
+      <div class="qopt" onclick="selOpt(this,14,'energy')"><div class="qind"></div><div><div class="qopt-txt">Having more energy and mental capacity during the day</div><span class="qopt-sub">I run out of steam too quickly</span></div></div>
+      <div class="qopt" onclick="selOpt(this,14,'tech')"><div class="qind"></div><div><div class="qopt-txt">Making better use of technology and AI to save time</div><span class="qopt-sub">I feel I could delegate much more to tools</span></div></div>
+    </div></div>
+
+    <!-- Q15 -->
+    <div class="quiz-q" id="q15"><div class="qq-hdr"><span class="qq-num">15/15</span><span class="qq-cat">Openness to Change</span></div><div class="qq-txt">To what extent are you willing to change your working habits in the next 4 weeks?</div><div class="qq-sub">This calibrates the ambition of your personalised action plan.</div><div class="sl-wrap">
+      <div class="sl-row"><span class="sl-mn" style="min-width:64px">Minimal<br>changes</span><input type="range" min="1" max="5" value="3" id="sl15" oninput="updSl(this)"><div class="sl-bubble" id="sv15">3</div><span class="sl-mx" style="min-width:64px">Radical<br>change</span></div>
+      <div class="sl-extr"><span class="sl-ext">Small, safe adjustments</span><span class="sl-ext">Total system transformation</span></div>
+    </div></div>
+
+    <div class="quiz-nav">
+      <button class="qbtn qbtn-back" id="qback" onclick="qBack()" style="display:none">← Previous</button>
+      <span class="qskip">All questions are optional</span>
+      <button class="qbtn qbtn-next" id="qnext" onclick="qNext()">Next →</button>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="qResults" style="display:none">
+    <div class="res-hero">
+      <div class="res-kicker">Your Productivity Profile</div>
+      <div class="res-pname" id="rName">—</div>
+      <div class="res-ptag"><span class="res-ptag-txt" id="rTag">—</span></div>
+      <div class="res-desc" id="rDesc">—</div>
+    </div>
+    <div class="dim-scores">
+      <div class="ds-card ds-coral"><div class="ds-lbl">Personal Dimension</div><div class="ds-val" id="rP">—</div><div class="ds-track"><div class="ds-fill" id="rPbar" style="width:0%"></div></div><div class="ds-sub" id="rPlbl">—</div></div>
+      <div class="ds-card ds-teal"><div class="ds-lbl">Methodological Dimension</div><div class="ds-val" id="rM">—</div><div class="ds-track"><div class="ds-fill" id="rMbar" style="width:0%"></div></div><div class="ds-sub" id="rMlbl">—</div></div>
+      <div class="ds-card ds-indigo"><div class="ds-lbl">Technological Dimension</div><div class="ds-val" id="rT">—</div><div class="ds-track"><div class="ds-fill" id="rTbar" style="width:0%"></div></div><div class="ds-sub" id="rTlbl">—</div></div>
+    </div>
+    <h2 class="res-h2">Your Top 3 Recommended AI Tools</h2>
+    <div class="tool-recs" id="rTools"></div>
+    <h2 class="res-h2" style="margin-top:24px">Your 30-Day Action Plan</h2>
+    <div class="res-plan" id="rPlan"></div>
+    <button class="quiz-restart" onclick="qRestart()">↺ Retake the questionnaire</button>
+  </div>
+</section>
+
+</div><!-- /main -->
+
+<script>
+(function(){
+'use strict';
+var pf=document.getElementById('pf'),bt=document.getElementById('btt');
+window.addEventListener('scroll',function(){
+  var h=document.documentElement.scrollHeight-window.innerHeight;
+  if(pf)pf.style.width=(h>0?Math.min(window.scrollY/h*100,100):0)+'%';
+  if(bt)bt.classList.toggle('show',window.scrollY>400);
+},{passive:true});
+if(bt)bt.onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};
+document.addEventListener('click',function(e){
+  var a=e.target.closest('a[href^="#"]');
+  if(!a)return;
+  var t=document.getElementById(a.getAttribute('href').slice(1));
+  if(!t)return;
+  e.preventDefault();
+  t.scrollIntoView({behavior:'smooth',block:'start'});
+});
+var nls=document.querySelectorAll('.nav-link[href^="#"]');
+if(typeof IntersectionObserver!=='undefined'){
+  var ob=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting)nls.forEach(function(l){l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id)})})},{rootMargin:'-12% 0px -60% 0px',threshold:0});
+  nls.forEach(function(l){var el=document.getElementById(l.getAttribute('href').slice(1));if(el)ob.observe(el)});
+}
+
+window.toggleAcc=function(b){var bd=b.nextElementSibling;var o=b.classList.toggle('open');if(bd)bd.classList.toggle('open',o)};
+
+window.switchMeth=function(btn){
+  document.querySelectorAll('.meth-tab').forEach(function(t){t.classList.remove('meth-act')});
+  document.querySelectorAll('.meth-panel').forEach(function(p){p.classList.remove('active')});
+  btn.classList.add('meth-act');
+  var t=document.getElementById(btn.dataset.target);
+  if(t)t.classList.add('active');
+};
+
+window.toggleFb=function(el){
+  var i=el.dataset.i;
+  var panel=document.getElementById('fbp'+i);
+  var wasOpen=el.classList.contains('fb-open');
+  document.querySelectorAll('.fb-cat').forEach(function(c){c.classList.remove('fb-open')});
+  document.querySelectorAll('.fb-panel').forEach(function(p){p.classList.remove('fbp-open')});
+  if(!wasOpen&&panel){
+    el.classList.add('fb-open');
+    panel.classList.add('fbp-open');
+    // insert panel after the row containing this card
+    var cats=document.querySelectorAll('.fb-cat');
+    var idx=parseInt(i);
+    var rowEnd=Math.ceil((idx+1)/3)*3-1;
+    var after=cats[Math.min(rowEnd,cats.length-1)];
+    if(after&&after.parentNode)after.parentNode.insertBefore(panel,after.nextSibling);
+  }
+};
+window.toggleTool=function(b){var d=b.nextElementSibling;var o=b.classList.toggle('open');if(d)d.classList.toggle('open',o)};
+window.switchTab=function(el){
+  document.querySelectorAll('.act-tab').forEach(function(t){t.classList.remove('at-act')});
+  document.querySelectorAll('.act-panel').forEach(function(p){p.classList.remove('ap-act')});
+  el.classList.add('at-act');
+  var p=document.getElementById('panel-'+el.dataset.panel);
+  if(p)p.classList.add('ap-act');
+};
+
+/* QUIZ */
+var cq=1,tot=15,ans={},wt='writing',lev='focus',rdns=3;
+
+window.selOpt=function(el,qn,val){
+  el.parentNode.querySelectorAll('.qopt').forEach(function(o){o.classList.remove('sel')});
+  el.classList.add('sel');
+  ans['q'+qn]=val;
+  if(qn===10)wt=val;
+  if(qn===14)lev=val;
+  document.getElementById('qnext').disabled=false;
+};
+
+window.updSl=function(inp){
+  var id=inp.id;
+  var bbl=document.getElementById('sv'+id.replace('sl',''));
+  var v=inp.value;
+  if(bbl)bbl.textContent=(id.startsWith('sl6')?v+'%':v);
+  ans[id]=parseInt(v);
+  document.getElementById('qnext').disabled=false;
+};
+
+function updProg(){
+  var pct=((cq-1)/tot)*100;
+  document.getElementById('qbar').style.width=pct+'%';
+  document.getElementById('qplbl').textContent='Question '+cq+' of '+tot;
+  document.getElementById('qback').style.display=(cq>1)?'':'none';
+  document.getElementById('qnext').textContent=(cq===tot)?'See my results →':'Next →';
+  document.getElementById('qnext').disabled=false;
+}
+
+window.qNext=function(){
+  if(cq<tot){
+    document.getElementById('q'+cq).classList.remove('active');
+    cq++;
+    document.getElementById('q'+cq).classList.add('active');
+    rdns=parseInt((document.getElementById('sl15')||{value:3}).value);
+    updProg();
+  } else {
+    compute();
+  }
+};
+
+window.qBack=function(){
+  if(cq>1){
+    document.getElementById('q'+cq).classList.remove('active');
+    cq--;
+    document.getElementById('q'+cq).classList.add('active');
+    updProg();
+  }
+};
+
+function compute(){
+  var P=100,M=100,T=100;
+  var q1=ans.q1; if(q1===4)P-=30;else if(q1===3)P-=18;else if(q1===2)P-=8;
+  var q3=ans.q3; if(q3===4)P-=25;else if(q3===3)P-=12;else if(q3===2)P-=5;
+  var sl4=ans.sl4||3; P+=((sl4-3)*6);
+  var sl13=ans.sl13||3; P+=((sl13-3)*5);
+  var sl2avg=((ans.sl2a||3)+(ans.sl2b||3)+(ans.sl2c||3))/3;
+  P+=((sl2avg-3)*6);
+  P=Math.max(10,Math.min(100,Math.round(P)));
+
+  var q5=ans.q5; if(q5===4)M-=35;else if(q5===3)M-=20;else if(q5===1)M-=8;
+  var q7=ans.q7; if(q7===4)M-=25;else if(q7===3)M-=15;else if(q7===1)M-=5;
+  var sl8=ans.sl8||2; M+=((sl8-5)*5);
+  var c2=ans.sl6b||20; M+=((c2-20)*0.5);
+  M=Math.max(10,Math.min(100,Math.round(M)));
+
+  var q9=ans.q9; if(q9===4)T-=40;else if(q9===3)T-=22;else if(q9===1)T-=5;
+  var sl11avg=((ans.sl11a||3)+(ans.sl11b||3))/2;
+  T+=((sl11avg-3)*8);
+  if(ans.q12==='none')T+=12;
+  T=Math.max(10,Math.min(100,Math.round(T)));
+
+  var avg=(P+M+T)/3;
+  var prf;
+  if(avg>=80)prf='Strategic Executive';
+  else if(avg>=65)prf='High Potential in Transition';
+  else if(P<50&&M>=55&&T>=55)prf='Expert with Emotional Burnout';
+  else if(M<50&&P>=55&&T>=55)prf='Leader with System Deficit';
+  else if(T<50&&P>=55&&M>=55)prf='Leader with Technology Gap';
+  else if(avg<45)prf='In Survival Mode';
+  else prf='Professional in Construction';
+
+  var prfs={
+    'Strategic Executive':{tag:'Integrated High Performance',desc:'You operate with all three dimensions aligned. Your attention is managed, your systems work, and you use technology as a real amplifier. The next level is consistency under pressure and scaling these habits to your team.'},
+    'High Potential in Transition':{tag:'Emerging systems, consistency gap',desc:'You have solid foundations across all dimensions but have not yet consolidated the habits. The risk is that day-to-day urgency continues to erode the system. Your work now is execution discipline, not learning new tools.'},
+    'Expert with Emotional Burnout':{tag:'High Competence, Inner Resources at Risk',desc:'Your systems and tools are good, but you are operating with an energy and emotional regulation deficit. Current performance is sustained at the cost of reserves that are not infinite. The personal dimension is your highest-impact lever.'},
+    'Leader with System Deficit':{tag:'Strong intuition, weak structure',desc:'You have the energy and technological openness, but the absence of clear systems means you work harder than necessary. A solid weekly ritual and consistent application of the Eisenhower Matrix would radically change your situation within 30 days.'},
+    'Leader with Technology Gap':{tag:'Solid foundations, amplification pending',desc:'Your inner game and methodologies are strong. AI is not deliberately in your workflow — and that is a huge opportunity with relatively quick implementation. With the right tool for your work type, the jump will be immediate.'},
+    'In Survival Mode':{tag:'Chronic urgency, minimal margin',desc:'You operate reactively across all three dimensions. This is not a capability problem — it is a systems problem. The first step is not technology or frameworks: it is recovering enough margin (energy, time, attention) to install the changes.'},
+    'Professional in Construction':{tag:'Active transition phase',desc:'You are in a moment of conscious construction. You have awareness of the areas for improvement and willingness to change — the most important ingredients. Focus now on the lever of least resistance and greatest impact for your specific situation.'}
+  };
+  var pd=prfs[prf]||prfs['Professional in Construction'];
+
+  var toolDB={
+    'ChatGPT':{logo:'GP',why:'The most versatile tool for daily use. Ideal as the base for writing, brainstorming, assistance and mixed tasks.',use:'Daily general-purpose use'},
+    'Claude':{logo:'Cl',why:'Exceptional for long document analysis, complex synthesis and structured reasoning. Perfect for proposals and executive analysis.',use:'Deep analysis and demanding documents'},
+    'Perplexity':{logo:'Px',why:'Research engine with verifiable citations. The best ally when you need to know what is true and where information comes from.',use:'Research and fact verification'},
+    'Gemini':{logo:'Gm',why:'Native integration with Gmail, Docs, Drive and Meet. If your work lives in Google Workspace, it delivers the highest immediate return.',use:'Productivity in Google Workspace'},
+    'NotebookLM':{logo:'NL',why:'Works on your own sources and documents. Ideal for creating usable knowledge from internal materials.',use:'Internal knowledge and study'},
+    'Motion':{logo:'Mo',why:'AI that automatically schedules your tasks around meetings. Eliminates manual time-blocking and protects your focus time.',use:'Intelligent automatic planning'},
+    'Reclaim AI':{logo:'Re',why:'Automatically protects focus blocks in your calendar. The lowest barrier to entry for AI productivity.',use:'Deep work time protection'},
+    'Manus':{logo:'Ma',why:'For complex multi-step tasks you want to fully delegate. The entry point into agent-type productivity.',use:'Advanced automation and agent tasks'}
+  };
+
+  var tools;
+  if(wt==='research')tools=['Perplexity','Claude','ChatGPT'];
+  else if(wt==='writing')tools=['ChatGPT','Claude','Perplexity'];
+  else if(wt==='strategy')tools=['Claude','ChatGPT','Perplexity'];
+  else tools=['Gemini','ChatGPT','Reclaim AI'];
+  if(q9===4||q9===3)tools=['ChatGPT','Reclaim AI','Perplexity'];
+  if(lev==='focus'&&tools.indexOf('Reclaim AI')<0)tools[2]='Reclaim AI';
+  if(lev==='tech'&&tools.indexOf('Manus')<0)tools[2]='Manus';
+
+  rdns=parseInt((document.getElementById('sl15')||{value:3}).value)||3;
+  var dimMin=Math.min(P,M,T);
+  var wd=(P===dimMin)?'personal':(M===dimMin?'met':'tech');
+  var plans=[];
+  if(wd==='personal'){
+    plans=[
+      {w:'Days 1–7',t:'Install the 2-Minute Reset',d:'Practise the 2-minute reset at the start of each day and between work blocks. The goal is consistency, not perfection.'},
+      {w:'Days 8–21',t:'Weekly Energy Ritual',d:'Audit your sleep, movement and recovery. Block recovery time in your calendar the same way you would block an important meeting.'},
+      {w:'Days 22–30',t:'Active Emotional Management',d:'3-minute journal every evening: What emotion dominated today? How did it affect my decisions? What would I do differently?'}
+    ];
+  } else if(wd==='met'){
+    plans=[
+      {w:'Days 1–7',t:'Eisenhower Audit',d:'Classify your current week across the 4 quadrants. Calculate your % time in Q2. Identify 3 Q3 tasks to delegate this week.'},
+      {w:'Days 8–21',t:'Fixed Weekly Ritual',d:'Every Friday: 30 minutes. Define your 3 must-win outcomes for next week. Block time for each before urgency fills the space.'},
+      {w:'Days 22–30',t:'Deep Work by Design',d:'Block at least 2 sessions of 90 minutes per day for deep work. Treat them as immovable meetings.'}
+    ];
+  } else {
+    plans=[
+      {w:'Days 1–7',t:'Choose Your First AI Tool',d:'Install '+tools[0]+' and use it for one real task every day for 7 days. The goal is familiarisation, not perfection.'},
+      {w:'Days 8–21',t:'Workflow Integration',d:'Design 3 repeatable flows where '+tools[0]+' saves you time. Document the time saved to maintain motivation.'},
+      {w:'Days 22–30',t:'Add a Second Tool',d:'With the first tool consolidated, integrate '+tools[1]+' to extend coverage to another type of work.'}
+    ];
+  }
+  if(rdns<=2)plans.forEach(function(p){p.d='Minimal version: '+p.d.split('.')[0]+'. Start small and build from there.'});
+  if(rdns===5)plans.push({w:'Week 5+',t:'Scale to Your Team',d:'Once the system works consistently for you, introduce the most valuable learnings to your team. Collective productivity multiplies individual impact.'});
+
+  function slbl(s){if(s>=80)return'Strategic Level';if(s>=60)return'Effective Level';if(s>=40)return'In Construction';return'Attention Zone';}
+
+  document.getElementById('qContainer').style.display='none';
+  var res=document.getElementById('qResults');
+  res.style.display='block';
+  document.getElementById('rName').textContent=prf;
+  document.getElementById('rTag').textContent=pd.tag;
+  document.getElementById('rDesc').textContent=pd.desc;
+  document.getElementById('rP').textContent=P+'/100';
+  document.getElementById('rM').textContent=M+'/100';
+  document.getElementById('rT').textContent=T+'/100';
+  document.getElementById('rPlbl').textContent=slbl(P);
+  document.getElementById('rMlbl').textContent=slbl(M);
+  document.getElementById('rTlbl').textContent=slbl(T);
+  setTimeout(function(){
+    document.getElementById('rPbar').style.width=P+'%';
+    document.getElementById('rMbar').style.width=M+'%';
+    document.getElementById('rTbar').style.width=T+'%';
+  },200);
+
+  var th='';
+  tools.forEach(function(nm,i){
+    var td=toolDB[nm]||{logo:nm.slice(0,2),why:'Recommended tool for your profile.',use:'Personalised use'};
+    th+='<div class="trc"><div class="trc-rank">#'+(i+1)+'</div><div class="trc-logo">'+td.logo+'</div><div><div class="trc-name">'+nm+'</div><div class="trc-why">'+td.why+'</div><span class="trc-use">'+td.use+'</span></div></div>';
+  });
+  document.getElementById('rTools').innerHTML=th;
+
+  var ph='';
+  plans.forEach(function(p){
+    ph+='<div class="rp-item"><div class="rp-wk">'+p.w+'</div><div><div class="rp-ttl">'+p.t+'</div><p class="rp-body">'+p.d+'</p></div></div>';
+  });
+  document.getElementById('rPlan').innerHTML=ph;
+  res.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+window.qRestart=function(){
+  cq=1;ans={};wt='writing';lev='focus';rdns=3;
+  document.querySelectorAll('.quiz-q').forEach(function(q){q.classList.remove('active')});
+  document.getElementById('q1').classList.add('active');
+  document.getElementById('qContainer').style.display='';
+  document.getElementById('qResults').style.display='none';
+  document.querySelectorAll('.qopt').forEach(function(o){o.classList.remove('sel')});
+  updProg();
+  document.getElementById('s9').scrollIntoView({behavior:'smooth',block:'start'});
+};
+updProg();
+}());
+</script>
+</body>
+</html>
